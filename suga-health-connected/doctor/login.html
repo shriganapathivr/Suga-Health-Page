@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor sign in — Suga.health</title>
+  <link rel="stylesheet" href="../user/styles.css?v=23">
+  <link rel="stylesheet" href="../user/pc-layout.css?v=37">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="../shared/staff-auth.js"></script>
+  <script>if (SugaStaffAuth.current('doctor')) location.replace(SugaStaffAuth.nextPage('doctor'));</script>
+  <style>
+    body { margin: 0; min-height: 100vh; background: #f3f5f6; }
+    .login-overlay { background: #f3f5f6; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .login-sub { font-size: 15px; color: #666; margin: -20px 0 28px; }
+    .login-eye svg { display: block; }
+    .login-field { margin-bottom: 22px; text-align: left; }
+  </style>
+</head>
+<body>
+  <div class="login-overlay open" role="main">
+    <div class="login-card">
+      <img src="../user/assets/suga_logo.webp?v=3" alt="Suga.health" class="login-logo">
+      <h1 class="login-heading">Welcome back</h1>
+      <p class="login-sub">Doctor portal</p>
+
+      <form class="login-form" id="staff-login" novalidate>
+        <div class="login-field">
+          <label class="login-label" for="email">Email</label>
+          <input type="email" class="login-input" id="email" autocomplete="username" placeholder="name@suga.health" required>
+        </div>
+        <label class="login-label" for="password" style="text-align: left">Password</label>
+        <div class="login-password-row">
+          <input type="password" class="login-input" id="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button type="button" class="login-eye" id="eye" aria-label="Show password" aria-pressed="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+        </div>
+        <p class="otp-err" id="err" role="alert" hidden></p>
+        <p class="otp-demo" style="margin-top: 14px">Demo mode: sign in with doctor@suga.health and Doctor@2026.</p>
+        <button type="submit" class="login-submit">
+          <span>Sign in</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var form = document.getElementById('staff-login');
+      var err = document.getElementById('err');
+      var pw = document.getElementById('password');
+      var eye = document.getElementById('eye');
+      eye.addEventListener('click', function () {
+        var show = pw.type === 'password';
+        pw.type = show ? 'text' : 'password';
+        eye.setAttribute('aria-pressed', String(show));
+        eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var res = SugaStaffAuth.signIn('doctor', document.getElementById('email').value, pw.value);
+        if (!res.ok) {
+          err.textContent = res.error; err.hidden = false;
+          document.getElementById(res.field === 'email' ? 'email' : 'password').focus();
+          return;
+        }
+        location.replace(SugaStaffAuth.nextPage('doctor'));
+      });
+    })();
+  </script>
+</body>
+</html>

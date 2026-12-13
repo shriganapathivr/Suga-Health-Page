@@ -1,0 +1,19 @@
+{
+  "name": "suga-health-pharmacy",
+  "version": "1.0.0",
+  "description": "Suga.Health Pharmacy Dispensing, Stock Verification & Delivery Shipping Platform",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "serve": "node scripts/dev-server.js"
+  },
+  "keywords": [
+    "pharmacy",
+    "healthcare",
+    "telehealth",
+    "stock-verification",
+    "shipping",
+    "suga-health"
+  ],
+  "author": "Suga Health Engineering",
+  "license": "ISC"
+}

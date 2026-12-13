@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=440, user-scalable=yes">
+  <script>
+    /* phones in portrait show the same layout as the PC site, scaled to fit; tablets, landscape and desktops stay fully responsive */
+    (function () {
+      var m = document.querySelector('meta[name="viewport"]');
+      function fit() {
+        var phone = Math.min(screen.width, screen.height) < 700 && window.matchMedia('(orientation: portrait)').matches;
+        m.setAttribute('content', phone ? 'width=440, user-scalable=yes' : 'width=device-width, initial-scale=1.0');
+      }
+      fit();
+      window.addEventListener('orientationchange', fit);
+      window.addEventListener('resize', fit);
+    })();
+  </script>
+  <title>Suga.health — Weight Loss, Hair Growth &amp; Sexual Health</title>
+  <meta name="description" content="Suga.health provides clinically backed telehealth treatments for Weight Loss, Hair Growth, and Sexual Health with free, discreet doorstep delivery.">
+  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="glass-buttons.css?v=2">
+  <link rel="stylesheet" href="mobile.css?v=17">
+  <link rel="stylesheet" href="pc-layout.css?v=37">
+  <style>
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <a href="#" class="logo-brand" id="logo-brand" aria-label="Suga.health Home">
+        <img src="assets/suga_logo.webp?v=3" alt="Suga.health Live Naturally" class="logo-img">
+      </a>
+
+      <!-- Desktop Navigation with hover dropdowns -->
+      <nav class="nav-desktop" aria-label="Main Navigation">
+        <a href="#about-us" class="nav-link">About Us</a>
+        <a href="weight-loss.html" class="nav-link">Medical weight loss</a>
+        <a href="hair-growth.html" class="nav-link">Hair growth</a>
+        <a href="sexual-health.html" class="nav-link">Sexual Health</a>
+      </nav>
+
+      <!-- Action Area -->
+      <div class="header-actions">
+        <button class="header-user-btn" onclick="openLoginModal()" aria-label="Login">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span style="font-size:14px;font-weight:600;">Login</span>
+        </button>
+
+        <button class="button-dark" id="btn-header-get-started" onclick="openConsultModal()">
+          <span>Get started</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <button class="mobile-menu-toggle" id="btn-mobile-menu" aria-label="Toggle navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a class="md-item" href="dashboard.html#profile" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="dashboard.html#settings" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="dashboard.html#cart" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span>Cart</span><em class="md-badge" data-cart-badge hidden>0</em><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="dashboard.html#messages" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Chat</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="weight-loss.html" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 9.5a5 5 0 0 1 7 0"/><path d="M12 10.5l1.5-1.2"/></svg><span>Medical weight loss</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="hair-growth.html" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20c0-6 1-11 3-15"/><path d="M12 20c0-6 0-11 0-15"/><path d="M17 20c0-6-1-11-3-15"/></svg><span>Hair growth</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="sexual-health.html" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span>Sexual Health</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="index.html#about-us" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>About us</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <button type="button" class="md-auth" data-auth onclick="closeMobileMenu(); mobileAuthAction()">Log in</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Scrolling highlights bar, directly below the header -->
+    <div class="ticker" role="region" aria-label="Highlights">
+      <div class="ticker-track">
+        <div class="ticker-group"><span class="ticker-item">Free and discreet shipping</span><span class="ticker-star" aria-hidden="true">&#10022;</span><span class="ticker-item">100% online process</span><span class="ticker-star" aria-hidden="true">&#10022;</span><span class="ticker-item">Used and trusted by millions around the world</span><span class="ticker-star" aria-hidden="true">&#10022;</span><span class="ticker-item">Fully confidential</span><span class="ticker-star" aria-hidden="true">&#10022;</span><span class="ticker-item">Free and discreet shipping</span><span class="ticker-star" aria-hidden="true">&#10022;</span><span class="ticker-item">100% online process</span><span class="ticker-star" aria-hidden="true">&#10022;</span><span class="ticker-item">Used and trusted by millions around the world</span><span class="ticker-star" aria-hidden="true">&#10022;</span><span class="ticker-item">Fully confidential</span><span class="ticker-star" aria-hidden="true">&#10022;</span><span class="ticker-item">Free and discreet shipping</span><span class="ticker-star" aria-hidden="true">&#10022;</span><span class="ticker-item">100% online process</span><span class="ticker-star" aria-hidden="true">&#10022;</span><span class="ticker-item">Used and trusted by millions around the world</span><span class="ticker-star" aria-hidden="true">&#10022;</span><span class="ticker-item">Fully confidential</span><span class="ticker-star" aria-hidden="true">&#10022;</span></div>
+        <div class="ticker-group" aria-hidden="true"><span class="ticker-item">Free and discreet shipping</span><span class="ticker-star">&#10022;</span><span class="ticker-item">100% online process</span><span class="ticker-star">&#10022;</span><span class="ticker-item">Used and trusted by millions around the world</span><span class="ticker-star">&#10022;</span><span class="ticker-item">Fully confidential</span><span class="ticker-star">&#10022;</span><span class="ticker-item">Free and discreet shipping</span><span class="ticker-star">&#10022;</span><span class="ticker-item">100% online process</span><span class="ticker-star">&#10022;</span><span class="ticker-item">Used and trusted by millions around the world</span><span class="ticker-star">&#10022;</span><span class="ticker-item">Fully confidential</span><span class="ticker-star">&#10022;</span><span class="ticker-item">Free and discreet shipping</span><span class="ticker-star">&#10022;</span><span class="ticker-item">100% online process</span><span class="ticker-star">&#10022;</span><span class="ticker-item">Used and trusted by millions around the world</span><span class="ticker-star">&#10022;</span><span class="ticker-item">Fully confidential</span><span class="ticker-star">&#10022;</span></div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         HERO SECTION
+         ========================================================================== -->
+    <section class="suga-hero-section">
+      <div class="suga-hero-inner">
+        <h1 class="suga-hero-headline">Clinically proven, FDA (USA) approved treatment prescribed by experts.</h1>
+        <div class="suga-hero-options">
+          <a href="weight-loss.html" class="suga-option-pill"><span class="opt-t">Medical weight loss</span></a>
+          <a href="hair-growth.html" class="suga-option-pill"><span class="opt-t">Hair growth</span></a>
+          <a href="sexual-health.html" class="suga-option-pill"><span class="opt-t">Sexual Health</span></a>
+          <button class="suga-option-cta" onclick="openConsultModal()"><span class="opt-ic opt-ic-cta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="opt-t">Start consultation</span></button>
+        </div>
+      </div>
+
+      <!-- Mini card row -->
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         BENTO GRID: 4-Card Layout
+         ========================================================================== -->
+    <section class="bento-deck-section" id="hero-bento-deck-1">
+      <div class="bento-4card-grid">
+        <!-- Left Column -->
+        <div class="bento-left-col">
+          <!-- Card 1 (Top Left, Large): "See if you qualify for GLP-1s" -->
+          <a href="weight-loss.html" class="bento-card-top-left" id="card-qualify-glp1">
+            <img src="assets/glp1_pens.webp" alt="GLP-1 pens" class="card-bg-img" loading="eager">
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(30, 41, 59, 0.4) 0%, rgba(30, 41, 59, 0.1) 40%, rgba(15, 23, 42, 0.6) 100%); z-index: 1;"></div>
+
+            <div class="bento-copy">
+              <span class="bento-eyebrow">Weight management</span>
+              <h2 class="card-title">Medical weight loss</h2>
+            </div>
+
+            <div class="card-action-bottom">
+              <span class="bento-explore bento-explore-light">Explore care <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg></span>
+            </div>
+          </a>
+
+          <!-- Bottom Row: 2 Small Cards -->
+          <div class="bento-bottom-row">
+            <!-- Card 2: Insurance Check -->
+            <a href="hair-growth.html" class="bento-card-small" id="card-hair-care">
+              <img src="assets/products/hairloss_image_1.webp" alt="Hair growth treatment bottle" class="small-card-bg" style="object-position: center 62%;">
+              <div class="bento-copy">
+                <span class="bento-eyebrow">Hair care</span>
+                <h3 class="small-card-title">Hair growth</h3>
+              </div>
+              <div class="small-card-action">
+                <span class="btn-circle-arrow" aria-label="Explore hair growth"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg></span>
+              </div>
+            </a>
+
+            <!-- Card 3: Better sex -->
+            <a href="sexual-health.html" class="bento-card-small" id="card-better-sex">
+              <img src="assets/products/sexualhealth_image_1.webp" alt="Sexual health treatment tablet" class="small-card-bg" style="object-position: center 58%;">
+              <div class="bento-copy">
+                <span class="bento-eyebrow">Private care</span>
+                <h3 class="small-card-title">Sexual health</h3>
+              </div>
+              <div class="small-card-action">
+                <span class="btn-circle-arrow" aria-label="Explore sexual health"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg></span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Card 4 (Tall Full-Height): "Lose weight on GLP-1s" -->
+        <div class="bento-card-tall-right bento-slider" id="card-tall-glp1" aria-roledescription="carousel" aria-label="Treatment highlights">
+          <div class="tall-track" id="tallTrack">
+            <a href="weight-loss.html" class="tall-slide" aria-label="Lose weight on GLP-1s">
+              <img src="assets/glp1_member_india.webp" alt="Lose weight on GLP-1s" class="tall-card-bg" style="object-position: center top;" loading="eager" draggable="false">
+              <div class="tall-overlay"></div>
+              <div class="tall-card-top">
+                <span class="bento-eyebrow">Weight management</span>
+                <h2 class="tall-card-title">A plan built around you</h2>
+              </div>
+              <div class="tall-card-bottom">
+                <span class="bento-explore bento-explore-dark">Explore weight loss <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg></span>
+              </div>
+            </a>
+            <a href="hair-growth.html" class="tall-slide" aria-label="Regrow your hair">
+              <img src="assets/hair_growth_south_indian.webp" alt="Regrow your hair" class="tall-card-bg" style="object-position: 56% center;" loading="eager" draggable="false">
+              <div class="tall-overlay"></div>
+              <div class="tall-card-top">
+                <span class="bento-eyebrow">Hair care</span>
+                <h2 class="tall-card-title">Regrowth built around you</h2>
+              </div>
+              <div class="tall-card-bottom">
+                <span class="bento-explore bento-explore-dark">Explore hair growth <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg></span>
+              </div>
+            </a>
+            <a href="sexual-health.html" class="tall-slide" aria-label="Better sex, discreetly">
+              <img src="assets/better_sex.webp" alt="Better sex, discreetly" class="tall-card-bg" style="object-position: 74% center;" loading="eager" draggable="false">
+              <div class="tall-overlay"></div>
+              <div class="tall-card-top">
+                <span class="bento-eyebrow">Private care</span>
+                <h2 class="tall-card-title">Discreet care, built for you</h2>
+              </div>
+              <div class="tall-card-bottom">
+                <span class="bento-explore bento-explore-dark">Explore sexual health <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg></span>
+              </div>
+            </a>
+          </div>
+          <div class="tall-dots" id="tallDots" role="tablist" aria-label="Choose slide">
+            <button type="button" class="tall-dot is-active" role="tab" aria-selected="true" aria-label="Weight loss"></button>
+            <button type="button" class="tall-dot" role="tab" aria-selected="false" aria-label="Hair growth"></button>
+            <button type="button" class="tall-dot" role="tab" aria-selected="false" aria-label="Sexual health"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Focused Clinical Pathways Section
+         ========================================================================== -->
+    <section class="clinical-pathways-section" id="clinical-pathways">
+      <div class="cp-inner">
+        <div class="clinical-pathways-header">
+          <h2 class="clinical-pathways-title">Focused Clinical Pathways</h2>
+          <p class="clinical-pathways-sub">Precision treatment protocols designed for sustained biological optimization.</p>
+        </div>
+        <article class="cp-block cp-wl">
+          <div class="cp-video"><video src="assets/video/weight-loss.mp4" poster="assets/video/weight-loss-poster.webp" muted loop playsinline autoplay preload="auto" aria-label="Medical Weight Loss"></video></div>
+          <div class="cp-body">
+            <span class="cp-eyebrow">Metabolic Health Protocol</span>
+            <h3 class="cp-name">Medical Weight Loss</h3>
+            <p class="cp-desc">The revolutionary GLP 1 peptide helps re-balance the appetite and satiety cycle and help you reach an ideal body weight naturally.</p>
+            <div class="cp-stats"><div><small>Efficacy</small><strong>Avg. 15% weight reduction</strong></div><div><small>Expected results</small><strong>Noticeable in 4–8 weeks</strong></div></div>
+            <ul class="cp-list"><li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Doctor-prescribed GLP-1 medications</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Regulates hunger and metabolic signals</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ongoing dose titration &amp; clinician support</span></li></ul>
+            <div class="cp-actions"><a href="weight-loss.html" class="cp-btn cp-btn-light">View protocol</a><button type="button" class="cp-btn cp-btn-red" onclick="openConsultModal('Weight Loss')">Start consultation <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg></button></div>
+          </div>
+        </article>
+        <article class="cp-block cp-hg">
+          <div class="cp-video"><video src="assets/video/hair-growth.mp4" poster="assets/video/hair-growth-poster.webp" muted loop playsinline autoplay preload="auto" aria-label="Hair Restoration"></video></div>
+          <div class="cp-body">
+            <span class="cp-eyebrow">Follicular Density &amp; Regrowth</span>
+            <h3 class="cp-name">Hair Restoration</h3>
+            <p class="cp-desc">Combat DHT-driven thinning at the root with customized oral and topical combinations of Finasteride and Minoxidil.</p>
+            <div class="cp-stats"><div><small>Efficacy</small><strong>92% stopped further loss</strong></div><div><small>Expected results</small><strong>Visible density in 90–120 days</strong></div></div>
+            <ul class="cp-list"><li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Clinically proven active ingredients</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Custom formulas for men &amp; women</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Protects active &amp; dormant follicles</span></li></ul>
+            <div class="cp-actions"><a href="hair-growth.html" class="cp-btn cp-btn-light">View protocol</a><button type="button" class="cp-btn cp-btn-red" onclick="openConsultModal('Hair Growth')">Start consultation <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg></button></div>
+          </div>
+        </article>
+        <article class="cp-block cp-sh">
+          <div class="cp-video"><video src="assets/video/sexual-health.mp4" poster="assets/video/sexual-health-poster.webp" muted loop playsinline autoplay preload="auto" aria-label="Sexual Health"></video></div>
+          <div class="cp-body">
+            <span class="cp-eyebrow">Performance &amp; Endocrine Care</span>
+            <h3 class="cp-name">Sexual Health</h3>
+            <p class="cp-desc">Confidential, discreet, clinically proven medications to enhance your vitality and improve your sexual health.</p>
+            <div class="cp-stats"><div><small>Efficacy</small><strong>95% clinical response rate</strong></div><div><small>Expected results</small><strong>Works in 30–60 minutes</strong></div></div>
+            <ul class="cp-list"><li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>On-demand or daily dosing</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>100% online &amp; 100% confidential</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delivered in unbranded discreet boxes</span></li></ul>
+            <div class="cp-actions"><a href="sexual-health.html" class="cp-btn cp-btn-light">View protocol</a><button type="button" class="cp-btn cp-btn-red" onclick="openConsultModal('Sexual Health')">Start consultation <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg></button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Clear Milestones Section (tabbed treatment timeline)
+         ========================================================================== -->
+    <section class="milestones-section" id="milestones">
+      <div class="milestones-inner">
+        <h2 class="milestones-title">Clear Milestones from Day 1.</h2>
+        <p class="milestones-sub">Expect real, measurable physiological changes with continuous medical guidance.</p>
+
+        <div class="milestones-grid">
+          <div class="milestones-left">
+            <div class="milestones-tabs" role="tablist" aria-label="Treatment programs">
+              <button class="milestones-tab is-active" role="tab" aria-selected="true" data-program="weight">Weight Loss</button>
+              <button class="milestones-tab" role="tab" aria-selected="false" data-program="hair">Hair Regrowth</button>
+              <button class="milestones-tab" role="tab" aria-selected="false" data-program="sexual">Sexual Health</button>
+            </div>
+          </div>
+
+          <div class="milestones-right">
+            <div class="milestones-meta">
+              <span>Treatment Timeline</span>
+              <span>03 Milestones</span>
+            </div>
+            <div class="milestones-cards" id="milestonesCards"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         The Standards Behind Your Care (counting stats)
+         ========================================================================== -->
+    <section class="standards-section" id="standards">
+      <div class="standards-inner">
+        <h2 class="standards-title">The Standards Behind Your Care.</h2>
+        <p class="standards-sub">Three things to know before you begin.</p>
+        <div class="std-grid">
+          <article class="std-card">
+            <span class="std-kicker">01 / Intake</span>
+            <div class="std-figure"><strong>5</strong><span>Minutes</span></div>
+            <h3 class="std-title">Complete your intake</h3>
+            <p class="std-desc">Tell us what you need help with, share your health history, and complete the consultation in one place.</p>
+          </article>
+          <article class="std-card">
+            <span class="std-kicker">02 / Review</span>
+            <div class="std-figure"><strong>&lt;24</strong><span>Hours</span></div>
+            <h3 class="std-title">Clinical review</h3>
+            <p class="std-desc">A clinician reviews your answers, checks treatment suitability, and determines the appropriate next step.</p>
+          </article>
+          <article class="std-card">
+            <span class="std-kicker">03 / Clinical care</span>
+            <div class="std-figure"><strong>100%</strong><span>Clinician-led care</span></div>
+            <h3 class="std-title">Clinical oversight</h3>
+            <p class="std-desc">Clinical decisions belong to qualified clinicians. Treatment is offered only when considered appropriate.</p>
+          </article>
+        </div>
+        <p class="std-note">Times shown are indicative, not guaranteed. Clinical suitability and next steps depend on individual review.</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         The Suga Standard vs Traditional Healthcare
+         ========================================================================== -->
+    <span id="about-us" style="display:block;scroll-margin-top:72px" aria-hidden="true"></span>
+    <section class="diff-section" id="the-difference">
+      <div class="diff-inner">
+        <span class="diff-kicker">The Difference</span>
+        <h2 class="diff-title">The Suga Standard vs<br>Traditional Healthcare</h2>
+
+        <div class="diff-compare">
+          <div class="diff-col diff-col-old">
+            <h3 class="diff-col-label">Traditional System</h3>
+            <ul class="diff-list">
+              <li class="diff-row"><span class="diff-num">01</span><span class="diff-text">3–6 weeks waiting for an in-person doctor appointment</span></li>
+              <li class="diff-row"><span class="diff-num">02</span><span class="diff-text">Uncomfortable waiting rooms and clinical interrogations</span></li>
+              <li class="diff-row"><span class="diff-num">03</span><span class="diff-text">In-person pharmacy pickup with public counter announcements</span></li>
+              <li class="diff-row"><span class="diff-num">04</span><span class="diff-text">Surprise insurance co-pays and facility fee invoices</span></li>
+            </ul>
+          </div>
+          <div class="diff-col diff-col-new">
+            <h3 class="diff-col-label">The Suga Model</h3>
+            <ul class="diff-list">
+              <li class="diff-row"><svg class="diff-check" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="diff-text">Physician evaluation within 24 hours online</span></li>
+              <li class="diff-row"><svg class="diff-check" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="diff-text">100% confidential intake from the privacy of your home</span></li>
+              <li class="diff-row"><svg class="diff-check" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="diff-text">Free 2-day delivery in unmarked, discreet packaging</span></li>
+              <li class="diff-row"><svg class="diff-check" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="diff-text">Transparent upfront pricing with ongoing doctor messaging</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Experienced clinicians behind every prescription (auto-scrolling carousel)
+         ========================================================================== -->
+    <section class="doc-section" id="clinicians">
+      <div class="doc-inner">
+        <h2 class="doc-title">Experienced clinicians<br>behind every prescription</h2>
+        <p class="doc-sub">Meet the doctors behind Suga.Health. Explore their roles, specialties, qualifications and professional profiles.</p>
+
+        <div class="doc-stage" id="docStage">
+          <article class="doc-card" data-index="0" data-name="Dr. Arulprakash" data-degrees="FRCP, MCA" data-sub="Medical officer, Suga.Health">
+            <img src="assets/doctors/arulprakash.webp" alt="Dr. Arulprakash" loading="lazy" draggable="false">
+            <span class="doc-card-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M4 3h5v5"/></svg></span>
+            <div class="doc-card-info">
+              <span class="doc-card-role">Medical officer</span>
+              <span class="doc-card-name">Dr. Arulprakash</span>
+            <span class="doc-card-deg">FRCP, MCA</span>
+            </div>
+          </article>
+          <article class="doc-card" data-index="1" data-name="Dr. Vivekanandhan" data-degrees="" data-sub="Sleep apnea specialist, Suga.Health">
+            <img src="assets/doctors/vivekanandhan.webp" alt="Dr. Vivekanandhan" loading="lazy" draggable="false">
+            <span class="doc-card-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M4 3h5v5"/></svg></span>
+            <div class="doc-card-info">
+              <span class="doc-card-role">Sleep apnea specialist</span>
+              <span class="doc-card-name">Dr. Vivekanandhan</span>
+            </div>
+          </article>
+          <article class="doc-card" data-index="2" data-name="Dr. Sampath Kumar" data-degrees="MD, DM" data-sub="Consultant nephrologist, Suga.Health">
+            <img src="assets/doctors/sampath-kumar.webp" alt="Dr. Sampath Kumar" loading="lazy" draggable="false">
+            <span class="doc-card-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M4 3h5v5"/></svg></span>
+            <div class="doc-card-info">
+              <span class="doc-card-role">Consultant nephrologist</span>
+              <span class="doc-card-name">Dr. Sampath Kumar</span>
+            <span class="doc-card-deg">MD, DM</span>
+            </div>
+          </article>
+          <article class="doc-card" data-index="3" data-name="Dr. Aishwarya" data-degrees="" data-sub="Clinical specialist, Suga.Health">
+            <img src="assets/doctors/aishwarya.webp" alt="Dr. Aishwarya" loading="lazy" draggable="false">
+            <span class="doc-card-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M4 3h5v5"/></svg></span>
+            <div class="doc-card-info">
+              <span class="doc-card-role">Clinical specialist</span>
+              <span class="doc-card-name">Dr. Aishwarya</span>
+            </div>
+          </article>
+          <article class="doc-card" data-index="4" data-name="Dr. Abi Sindhuja" data-degrees="" data-sub="Clinician, Suga.Health">
+            <img src="assets/doctors/abi-sindhuja.webp" alt="Dr. Abi Sindhuja" loading="lazy" draggable="false">
+            <span class="doc-card-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M4 3h5v5"/></svg></span>
+            <div class="doc-card-info">
+              <span class="doc-card-role">Clinician</span>
+              <span class="doc-card-name">Dr. Abi Sindhuja</span>
+            </div>
+          </article>
+          <article class="doc-card" data-index="5" data-name="Dr. Raja Prabhakaran Rajarethinam" data-degrees="MD, MBA" data-sub="Founder, Suga.Health">
+            <img src="assets/doctors/raja-prabhakaran.webp" alt="Dr. Raja Prabhakaran Rajarethinam" loading="lazy" draggable="false">
+            <span class="doc-card-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M4 3h5v5"/></svg></span>
+            <div class="doc-card-info">
+              <span class="doc-card-role">Founder</span>
+              <span class="doc-card-name">Dr. Raja Prabhakaran Rajarethinam</span>
+            <span class="doc-card-deg">MD, MBA</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="doc-meta">
+          <div class="doc-meta-text">
+            <h3 class="doc-meta-name" id="docMetaName"></h3>
+            <p class="doc-meta-sub" id="docMetaSub"></p>
+          </div>
+          <div class="doc-meta-actions">
+            <button class="doc-arrow-btn" id="docPrev" type="button" aria-label="Previous clinician">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <button class="doc-arrow-btn" id="docNext" type="button" aria-label="Next clinician">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <button class="doc-credentials-btn" id="docCredentials" type="button">View credentials</button>
+          </div>
+        </div>
+      </div>
+      <!-- Clinician details (opens when a card is clicked) -->
+      <div class="doc-modal" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docModalName" hidden>
+        <div class="doc-modal-backdrop" data-close></div>
+        <div class="doc-modal-panel">
+          <button class="doc-modal-close" type="button" aria-label="Close" data-close>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+          </button>
+          <div class="doc-modal-photo"><img id="docModalImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div>
+          <div class="doc-modal-body">
+            <span class="doc-modal-role" id="docModalRole"></span>
+            <h3 class="doc-modal-name" id="docModalName"></h3>
+            <dl class="doc-modal-facts" id="docModalFacts"></dl>
+            <p class="doc-modal-about" id="docModalAbout"></p>
+            <div class="doc-modal-actions">
+              <button class="doc-credentials-btn" id="docModalCta" type="button">Start consultation</button>
+              <button class="doc-modal-secondary" type="button" data-close>Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+          <!-- Direct access CTA -->
+      <p class="doc-note">Additional professional biography and education details will be updated soon.</p>
+    </section>
+
+    <!-- ==========================================================================
+         Explore treatment options (reference gallery by category)
+         ========================================================================== -->
+    <section class="opt-section" id="treatment-options">
+      <div class="opt-inner">
+        <h2 class="opt-title">Explore treatment options.</h2>
+        <p class="opt-lead">A reference gallery of real medicine brands marketed in India. Availability, suitability and prescribing are determined by a qualified clinician.</p>
+
+        <div class="opt-group" id="weight-loss">
+          <div class="opt-group-head">
+            <h3 class="opt-group-title">Weight Loss</h3>
+            <span class="opt-group-line" aria-hidden="true"></span>
+          </div>
+          <div class="opt-grid">
+          <article class="opt-card">
+            <div class="opt-media" data-med-open role="button" tabindex="0" aria-label="View medicine information">
+              <img src="assets/products/weightloss_image1.webp" alt="Semaglutide" loading="lazy">
+              <span class="opt-badge">Illustrative image</span>
+            </div>
+            <div class="opt-body">
+              <span class="opt-eyebrow">Weight management</span>
+              <h4 class="opt-name">Semaglutide</h4>
+              <p class="opt-sub">Prescription weekly injection · pen</p>
+            </div>
+            <div class="opt-actions">
+              <button class="opt-btn-outline" type="button" data-med-open>Learn More</button>
+            </div>
+          </article>
+          <article class="opt-card">
+            <div class="opt-media" data-med-open role="button" tabindex="0" aria-label="View medicine information">
+              <img src="assets/products/weightloss_image_2.webp" alt="Tirzepatide" loading="lazy">
+              <span class="opt-badge">Illustrative image</span>
+            </div>
+            <div class="opt-body">
+              <span class="opt-eyebrow">Weight management</span>
+              <h4 class="opt-name">Tirzepatide</h4>
+              <p class="opt-sub">Prescription multi-dose KwikPen</p>
+            </div>
+            <div class="opt-actions">
+              <button class="opt-btn-outline" type="button" data-med-open>Learn More</button>
+            </div>
+          </article>
+          
+          </div>
+        </div>
+        <div class="opt-group" id="hair-growth">
+          <div class="opt-group-head">
+            <h3 class="opt-group-title">Hair Growth</h3>
+            <span class="opt-group-line" aria-hidden="true"></span>
+          </div>
+          <div class="opt-grid">
+          <article class="opt-card">
+            <div class="opt-media" data-med-open role="button" tabindex="0" aria-label="View medicine information">
+              <img src="assets/products/hairloss_image_1.webp" alt="Minoxidil 5% topical solution" loading="lazy">
+              <span class="opt-badge">Illustrative image</span>
+            </div>
+            <div class="opt-body">
+              <span class="opt-eyebrow">Hair restoration</span>
+              <h4 class="opt-name">Minoxidil 5% topical solution</h4>
+              <p class="opt-sub">Topical solution</p>
+            </div>
+            <div class="opt-actions">
+              <button class="opt-btn-outline" type="button" data-med-open>Learn More</button>
+            </div>
+          </article>
+          <article class="opt-card">
+            <div class="opt-media" data-med-open role="button" tabindex="0" aria-label="View medicine information">
+              <img src="assets/products/hairloss_image_2.webp" alt="Minoxidil 5% + Finasteride 0.1%" loading="lazy">
+              <span class="opt-badge">Illustrative image</span>
+            </div>
+            <div class="opt-body">
+              <span class="opt-eyebrow">Hair restoration</span>
+              <h4 class="opt-name">Minoxidil 5% + Finasteride 0.1%</h4>
+              <p class="opt-sub">Topical solution</p>
+            </div>
+            <div class="opt-actions">
+              <button class="opt-btn-outline" type="button" data-med-open>Learn More</button>
+            </div>
+          </article>
+          <article class="opt-card">
+            <div class="opt-media" data-med-open role="button" tabindex="0" aria-label="View medicine information">
+              <img src="assets/products/hairloss_image_3.webp" alt="Oral minoxidil" loading="lazy">
+              <span class="opt-badge">Illustrative image</span>
+            </div>
+            <div class="opt-body">
+              <span class="opt-eyebrow">Hair restoration</span>
+              <h4 class="opt-name">Oral minoxidil</h4>
+              <p class="opt-sub">Oral tablets</p>
+            </div>
+            <div class="opt-actions">
+              <button class="opt-btn-outline" type="button" data-med-open>Learn More</button>
+            </div>
+          </article>
+          </div>
+        </div>
+        <div class="opt-group" id="sexual-health">
+          <div class="opt-group-head">
+            <h3 class="opt-group-title">Sexual Health</h3>
+            <span class="opt-group-line" aria-hidden="true"></span>
+          </div>
+          <div class="opt-grid">
+          <article class="opt-card">
+            <div class="opt-media" data-med-open role="button" tabindex="0" aria-label="View medicine information">
+              <img src="assets/products/sexualhealth_image_1.webp" alt="Sildenafil 100 mg" loading="lazy">
+              <span class="opt-badge">Illustrative image</span>
+            </div>
+            <div class="opt-body">
+              <span class="opt-eyebrow">Sexual health</span>
+              <h4 class="opt-name">Sildenafil 100 mg</h4>
+              <p class="opt-sub">Oral tablets</p>
+            </div>
+            <div class="opt-actions">
+              <button class="opt-btn-outline" type="button" data-med-open>Learn More</button>
+            </div>
+          </article>
+          <article class="opt-card">
+            <div class="opt-media" data-med-open role="button" tabindex="0" aria-label="View medicine information">
+              <img src="assets/products/sexualhealth_image_2.webp" alt="Tadalafil 20 mg" loading="lazy">
+              <span class="opt-badge">Illustrative image</span>
+            </div>
+            <div class="opt-body">
+              <span class="opt-eyebrow">Sexual health</span>
+              <h4 class="opt-name">Tadalafil 20 mg</h4>
+              <p class="opt-sub">Oral tablets</p>
+            </div>
+            <div class="opt-actions">
+              <button class="opt-btn-outline" type="button" data-med-open>Learn More</button>
+            </div>
+          </article>
+          <article class="opt-card">
+            <div class="opt-media" data-med-open role="button" tabindex="0" aria-label="View medicine information">
+              <img src="assets/products/sexualhealth_image_3.webp" alt="Dapoxetine 30 mg" loading="lazy">
+              <span class="opt-badge">Illustrative image</span>
+            </div>
+            <div class="opt-body">
+              <span class="opt-eyebrow">Sexual health</span>
+              <h4 class="opt-name">Dapoxetine 30 mg</h4>
+              <p class="opt-sub">Oral tablets</p>
+            </div>
+            <div class="opt-actions">
+              <button class="opt-btn-outline" type="button" data-med-open>Learn More</button>
+            </div>
+          </article>
+          </div>
+        </div>
+      </div>
+      <!-- Medicine information (opens from the product image or Learn More) -->
+      <div class="med-modal" id="medModal" role="dialog" aria-modal="true" aria-labelledby="medName" hidden>
+        <div class="med-backdrop" id="medBackdrop" data-close></div>
+        <div class="med-panel">
+          <button class="med-close" type="button" aria-label="Close" data-close>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+          </button>
+          <div class="med-photo"><img id="medImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="med-photo-badge">Illustrative image</span></div>
+          <div class="med-content">
+            <span class="med-eyebrow">Medicine information</span>
+            <h3 class="med-name" id="medName"></h3>
+            <p class="med-sub" id="medSub"></p>
+
+            <div class="med-block">
+              <h4>Overview</h4>
+              <p id="medOverview"></p>
+            </div>
+            <div class="med-row">
+              <div class="med-block">
+                <h4>Presentation</h4>
+                <p id="medPresentation"></p>
+              </div>
+              <div class="med-block">
+                <h4>Important considerations</h4>
+                <p id="medConsiderations"></p>
+              </div>
+            </div>
+
+            <p class="med-disclaimer">Medicine names are for information only. This is not a confirmation that Suga.Health stocks or dispenses this product. Prescribing decisions are made by licensed clinicians.</p>
+
+            <div class="med-footer">
+              <p class="med-ask">Ask a clinician about treatment suitability.</p>
+              <button class="med-cta" id="medCta" type="button">Start consultation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         Frequently Asked Questions
+         ========================================================================== -->
+    <section class="faq2-section" id="faq">
+      <div class="faq2-inner">
+        <h2 class="faq2-title">Frequently Asked Questions</h2>
+        <p class="faq2-sub">Clear answers about consultations, prescriptions, privacy, and ongoing care.</p>
+
+        <div class="faq2-list">
+          <div class="faq2-item">
+            <button class="faq2-q" type="button" aria-expanded="false" aria-controls="faq2-a1" id="faq2-q1">
+              <span class="faq2-num">01</span>
+              <span class="faq2-text">How does an online consultation work?</span>
+              <svg class="faq2-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq2-a" id="faq2-a1" role="region" aria-labelledby="faq2-q1">
+              <div class="faq2-a-inner"><p>You complete a 5-minute medical questionnaire covering your health history, symptoms, and lifestyle. A board-certified US physician reviews your submission within 24 hours.</p></div>
+            </div>
+          </div>
+          <div class="faq2-item">
+            <button class="faq2-q" type="button" aria-expanded="false" aria-controls="faq2-a2" id="faq2-q2">
+              <span class="faq2-num">02</span>
+              <span class="faq2-text">Are the medications real and FDA-approved?</span>
+              <svg class="faq2-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq2-a" id="faq2-a2" role="region" aria-labelledby="faq2-q2">
+              <div class="faq2-a-inner"><p>All prescribed treatments are reviewed by licensed clinicians and dispensed through licensed pharmacy partners where appropriate.</p></div>
+            </div>
+          </div>
+          <div class="faq2-item">
+            <button class="faq2-q" type="button" aria-expanded="false" aria-controls="faq2-a3" id="faq2-q3">
+              <span class="faq2-num">03</span>
+              <span class="faq2-text">How discreet is the packaging?</span>
+              <svg class="faq2-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq2-a" id="faq2-a3" role="region" aria-labelledby="faq2-q3">
+              <div class="faq2-a-inner"><p>Your prescription arrives in plain, unbranded packaging designed to protect your privacy.</p></div>
+            </div>
+          </div>
+          <div class="faq2-item">
+            <button class="faq2-q" type="button" aria-expanded="false" aria-controls="faq2-a4" id="faq2-q4">
+              <span class="faq2-num">04</span>
+              <span class="faq2-text">Do I need health insurance to use Suga.health?</span>
+              <svg class="faq2-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq2-a" id="faq2-a4" role="region" aria-labelledby="faq2-q4">
+              <div class="faq2-a-inner"><p>No insurance is required. The service is designed around transparent direct-pay care.</p></div>
+            </div>
+          </div>
+          <div class="faq2-item">
+            <button class="faq2-q" type="button" aria-expanded="false" aria-controls="faq2-a5" id="faq2-q5">
+              <span class="faq2-num">05</span>
+              <span class="faq2-text">Can I message my physician if I have questions or side effects?</span>
+              <svg class="faq2-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq2-a" id="faq2-a5" role="region" aria-labelledby="faq2-q5">
+              <div class="faq2-a-inner"><p>Yes. Ongoing clinician communication is part of the care experience.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Closing CTA
+         ========================================================================== -->
+    <section class="end-cta">
+      <div class="end-cta-inner">
+        <div class="end-cta-text">
+          <h2>Your personalized medical plan is 5 minutes away.</h2>
+          <p>Answer quick medical questions. A licensed clinician will review your file and tailor your prescription.</p>
+        </div>
+        <button class="end-cta-btn" type="button" onclick="openConsultModal()">Start consultation</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Footer
+       ========================================================================== -->
+  <footer class="sf">
+    <div class="sf-inner">
+      <div class="sf-top">
+        <div class="sf-brand">
+          <p>Confidential, doctor-guided treatments for medical weight loss, hair restoration, and sexual health. Real treatments delivered with care and complete privacy.</p>
+        </div>
+
+        <div class="sf-col">
+          <h5>Clinical Treatments</h5>
+          <ul>
+            <li><a href="weight-loss.html">Medical Weight Loss (GLP-1)</a></li>
+            <li><a href="hair-growth.html">Hair Regrowth &amp; Density</a></li>
+            <li><a href="sexual-health.html">Sexual Health</a></li>
+            <li><a href="javascript:void(0)" onclick="openConsultModal()">Start Online Consultation</a></li>
+          </ul>
+        </div>
+
+        <div class="sf-col">
+          <h5>Medical Practice</h5>
+          <ul>
+            <li><a href="#clinicians">Our Doctors &amp; Medical Board</a></li>
+            <li><a href="#treatment-options">Our Products &amp; Formulary</a></li>
+            <li><a href="#the-difference">About Our Clinical Mission</a></li>
+            <li><a href="#after-start">Patient Medical Intake</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sf-legal">
+        <p>Suga.Health facilitates telehealth consultations through licensed medical professionals. Prescription products require an online evaluation with a licensed healthcare provider.</p>
+        <p>For emergencies, contact local emergency services.</p>
+        <p>&copy; 2026 Suga.Health. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="consult-modal" onclick="handleBackdropClick(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Start your consultation</h3>
+        <button class="modal-close-btn" onclick="closeConsultModal()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 14px; color: #666666;">
+          Select the health category you would like to consult with our medical clinicians about:
+        </p>
+
+        <div class="consult-option-group">
+          <div class="consult-option-card selected" id="opt-weight-loss" onclick="selectConsultOption('Weight Loss')">
+            <div class="consult-option-info">
+              <h5>Weight Loss</h5>
+              <p>GLP-1 treatments, metabolic health, doctor consultations</p>
+            </div>
+            <span class="badge-pill-accent">GLP-1</span>
+          </div>
+
+          <div class="consult-option-card" id="opt-sexual-health" onclick="selectConsultOption('Sexual Health')">
+            <div class="consult-option-info">
+              <h5>Sexual Health</h5>
+              <p>ED medications, discreet packaging, custom dosing</p>
+            </div>
+            <span class="badge-pill-mint">Discreet</span>
+          </div>
+
+          <div class="consult-option-card" id="opt-hair-growth" onclick="selectConsultOption('Hair Growth')">
+            <div class="consult-option-info">
+              <h5>Hair Growth</h5>
+              <p>Personalized topical sprays, finasteride, minoxidil</p>
+            </div>
+            <span class="badge-pill-lemon">Follicle Care</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="button-primary" onclick="closeConsultModal()">Cancel</button>
+        <button class="button-dark" id="btn-modal-proceed" onclick="proceedConsultation()">Continue to questionnaire</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Login Modal -->
+  <div class="login-overlay" id="login-overlay" onclick="if(event.target===this)closeLoginModal()">
+    <div class="login-card">
+      <button class="login-close" onclick="closeLoginModal()" aria-label="Close">&times;</button>
+      <img src="assets/suga_logo.webp?v=3" alt="Suga.health" class="login-logo">
+      <h2 class="login-heading">Welcome back</h2>
+
+      <form class="login-form" id="login-form" novalidate onsubmit="event.preventDefault(); otpSubmit(this)">
+        <div id="otp-step1">
+          <label class="login-label" for="otp-phone">Phone number</label>
+          <div class="login-phone-row">
+            <span class="login-country-code">+91</span>
+            <input type="tel" class="login-input" id="otp-phone" placeholder="9876543210" maxlength="10" inputmode="numeric" autocomplete="tel-national">
+          </div>
+          <p class="otp-err" id="otp-err1" hidden></p>
+          <button type="button" class="login-submit" id="otp-send" onclick="otpSend()">
+            <span>Send OTP</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+
+        <div id="otp-step2" hidden>
+          <label class="login-label" for="otp-code">Enter the 6-digit OTP</label>
+          <p class="otp-sent">Sent to <strong id="otp-sent-to"></strong> <button type="button" class="otp-link" onclick="otpChange()">Change</button></p>
+          <input type="text" class="login-input otp-code" id="otp-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="6-digit OTP">
+          <p class="otp-err" id="otp-err2" hidden></p>
+          <p class="otp-resend"><button type="button" class="otp-link" id="otp-resend" onclick="otpResend()" disabled>Resend OTP</button><span id="otp-timer"></span></p>
+          <p class="otp-demo">Demo mode: no SMS is sent. Enter any 6 digits.</p>
+          <button type="submit" class="login-submit">
+            <span>Verify &amp; sign in</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </form>
+
+      <p class="login-footer">Don't have an account? <a href="javascript:void(0)" onclick="closeLoginModal();openSignupModal()"><strong>Create your account</strong></a></p>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="login-overlay" id="signup-overlay" onclick="if(event.target===this)closeSignupModal()">
+    <div class="login-card login-card-signup">
+      <button class="login-close" onclick="closeSignupModal()" aria-label="Close">&times;</button>
+      <img src="assets/suga_logo.webp?v=3" alt="Suga.health" class="login-logo">
+      <h2 class="login-heading">Create your account</h2>
+
+      <form class="login-form" id="signup-form" onsubmit="event.preventDefault(); completeSignIn('Account created. You are signed in.', this)">
+        <label class="login-label">Name</label>
+        <input type="text" class="login-input" placeholder="Enter your full name" autocomplete="name" style="margin-bottom:18px;">
+
+        <div style="display:grid;grid-template-columns:100px 1fr;gap:12px;margin-bottom:18px;">
+          <div>
+            <label class="login-label">Age</label>
+            <input type="number" class="login-input" placeholder="18+" min="18">
+          </div>
+          <div>
+            <label class="login-label">Date of birth</label>
+            <input type="date" class="login-input">
+          </div>
+        </div>
+
+        <label class="login-label">Gender</label>
+        <select class="login-input" style="margin-bottom:18px;color:#1a1a1a;appearance:auto;">
+          <option value="" disabled selected>Select gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+          <option>Prefer not to say</option>
+        </select>
+
+        <label class="login-label">Email for notifications <span class="login-optional">(optional)</span></label>
+        <input type="email" class="login-input" placeholder="name@example.com" autocomplete="email" style="margin-bottom:18px;">
+
+        <label class="login-label">Phone number</label>
+        <div class="login-phone-row" style="margin-bottom:18px;">
+          <span class="login-country-code">+91</span>
+          <input type="tel" class="login-input" placeholder="9876543210" maxlength="10" inputmode="numeric" autocomplete="tel-national">
+        </div>
+
+        <button type="button" class="login-otp-btn" onclick="showToast('OTP sent to your phone!')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          <span>Click for OTP verification</span>
+        </button>
+
+        <button type="submit" class="login-submit" style="margin-top:14px;">
+          <span>Create Account</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+
+      <p class="login-footer">Already have an account? <a href="javascript:void(0)" onclick="closeSignupModal();openLoginModal()"><strong>Sign in</strong></a></p>
+    </div>
+  </div>
+
+  <script>
+    function openLoginModal(){ document.getElementById('login-overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeLoginModal(){ document.getElementById('login-overlay').classList.remove('open'); document.body.style.overflow=''; }
+    function togglePw(){ var p=document.getElementById('login-pw'); p.type = p.type==='password'?'text':'password'; }
+    function openSignupModal(){ document.getElementById('signup-overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeSignupModal(){ document.getElementById('signup-overlay').classList.remove('open'); document.body.style.overflow=''; }
+  </script>
+
+  <script src="app.js?v=27"></script>
+  <script src="idle.js?v=1"></script>
+</body>
+</html>

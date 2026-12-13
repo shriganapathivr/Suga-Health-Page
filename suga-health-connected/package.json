@@ -1,0 +1,7 @@
+{
+  "name": "suga-health-connected",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes http-server . -p 8080 -c-1"
+  }
+}

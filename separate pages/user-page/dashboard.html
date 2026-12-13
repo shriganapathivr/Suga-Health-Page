@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=440, user-scalable=yes">
+  <script>
+    /* phones in portrait show the same layout as the PC site, scaled to fit; tablets, landscape and desktops stay fully responsive */
+    (function () {
+      var m = document.querySelector('meta[name="viewport"]');
+      function fit() {
+        var phone = Math.min(screen.width, screen.height) < 700 && window.matchMedia('(orientation: portrait)').matches;
+        m.setAttribute('content', phone ? 'width=440, user-scalable=yes' : 'width=device-width, initial-scale=1.0');
+      }
+      fit();
+      window.addEventListener('orientationchange', fit);
+      window.addEventListener('resize', fit);
+    })();
+  </script>
+  <title>My account — Suga.health</title>
+  <meta name="description" content="Your Suga.health account: consultations, orders and cart.">
+  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="dashboard.css?v=3">
+  <link rel="stylesheet" href="glass-buttons.css?v=2">
+  <link rel="stylesheet" href="mobile.css?v=17">
+  <link rel="stylesheet" href="pc-layout.css?v=37">
+  <style>
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-brand" id="logo-brand" aria-label="Suga.health Home">
+        <img src="assets/suga_logo.webp?v=3" alt="Suga.health Live Naturally" class="logo-img">
+      </a>
+
+      <!-- Desktop Navigation with hover dropdowns -->
+      <nav class="nav-desktop" aria-label="Main Navigation">
+        <a href="index.html#about-us" class="nav-link">About Us</a>
+        <a href="weight-loss.html" class="nav-link">Medical weight loss</a>
+        <a href="hair-growth.html" class="nav-link">Hair growth</a>
+        <a href="sexual-health.html" class="nav-link">Sexual Health</a>
+      </nav>
+
+      <!-- Action Area -->
+      <div class="header-actions">
+        <button class="header-user-btn" onclick="openLoginModal()" aria-label="Login">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span style="font-size:14px;font-weight:600;">Login</span>
+        </button>
+
+        <button class="button-dark" id="btn-header-get-started" onclick="openConsultModal()">
+          <span>Get started</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <button class="mobile-menu-toggle" id="btn-mobile-menu" aria-label="Toggle navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a class="md-item" href="dashboard.html#profile" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="dashboard.html#settings" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="dashboard.html#cart" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span>Cart</span><em class="md-badge" data-cart-badge hidden>0</em><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="dashboard.html#messages" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Chat</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="weight-loss.html" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 9.5a5 5 0 0 1 7 0"/><path d="M12 10.5l1.5-1.2"/></svg><span>Medical weight loss</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="hair-growth.html" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20c0-6 1-11 3-15"/><path d="M12 20c0-6 0-11 0-15"/><path d="M17 20c0-6-1-11-3-15"/></svg><span>Hair growth</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="sexual-health.html" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span>Sexual Health</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="index.html#about-us" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>About us</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <button type="button" class="md-auth" data-auth onclick="closeMobileMenu(); mobileAuthAction()">Log in</button>
+    </div>
+  </header>
+
+  <main class="dash-page">
+    <div class="dash-shell">
+
+      <aside class="dash-side">
+        <div class="dash-user">
+          <span class="dash-avatar" id="dashAvatar">G</span>
+          <div>
+            <strong id="dashName">Guest</strong>
+            <span id="dashPhone">Signed in</span>
+          </div>
+        </div>
+        <nav class="dash-nav" role="tablist" aria-label="Account sections">
+        <button class="dash-nav-btn is-active" type="button" role="tab" data-tab="overview" aria-selected="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Overview</span></button>
+        <button class="dash-nav-btn" type="button" role="tab" data-tab="consultations" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Consultations</span></button>
+        <button class="dash-nav-btn" type="button" role="tab" data-tab="orders" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><line x1="12" y1="13" x2="12" y2="21"/></svg><span>Orders</span></button>
+        <button class="dash-nav-btn" type="button" role="tab" data-tab="cart" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span>Cart</span><em class="dash-badge" id="dashCartBadge" hidden>0</em></button>
+        <button class="dash-nav-btn" type="button" role="tab" data-tab="messages" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg><span>Messages</span></button>
+        <button class="dash-nav-btn" type="button" role="tab" data-tab="profile" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></button>
+        <button class="dash-nav-btn" type="button" role="tab" data-tab="settings" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Settings</span></button>
+        </nav>
+        <button class="dash-logout" type="button" onclick="signOut()">Sign out</button>
+      </aside>
+
+      <div class="dash-main">
+        <header class="dash-head">
+          <div>
+            <h1 id="dashTitle">Overview</h1>
+            <p id="dashSub">Your care at a glance.</p>
+          </div>
+          <button class="dash-primary" type="button" onclick="openConsultModal()">New consultation</button>
+        </header>
+
+        <p class="dash-demo-note">Preview account: consultations and orders below are sample data until real accounts are connected.</p>
+
+        <!-- ================= Overview ================= -->
+        <section class="dash-panel is-active" id="tab-overview" role="tabpanel">
+          <div class="dash-welcome">
+            <h2 id="dashWelcome">Welcome back</h2>
+            <p>Here is where your care stands today. A clinician reviews every consultation before any treatment is prescribed.</p>
+          </div>
+
+          <div class="dash-stats">
+            <div class="dash-stat"><span>Active plans</span><strong>1</strong></div>
+            <div class="dash-stat"><span>Open consultations</span><strong>1</strong></div>
+            <div class="dash-stat"><span>Orders</span><strong id="statOrders">2</strong></div>
+            <div class="dash-stat"><span>Items in cart</span><strong id="statCart">0</strong></div>
+          </div>
+
+          <div class="dash-two">
+            <div class="dash-card">
+              <h3>Your next steps</h3>
+              <ol class="dash-steps">
+                <li class="is-done"><span class="dash-dot"></span><div><strong>Complete your health intake</strong><p>Done. Your answers were received.</p></div></li>
+                <li class="is-now"><span class="dash-dot"></span><div><strong>Clinician review</strong><p>In progress. You will hear back within 24 hours.</p></div></li>
+                <li><span class="dash-dot"></span><div><strong>Treatment and delivery</strong><p>If prescribed, details appear here and in Orders.</p></div></li>
+              </ol>
+            </div>
+            <div class="dash-card">
+              <h3>Quick actions</h3>
+              <div class="dash-actions">
+                <button type="button" class="dash-action" onclick="openConsultModal()">Start a new consultation</button>
+                <button type="button" class="dash-action" data-go="cart">Open my cart</button>
+                <button type="button" class="dash-action" data-go="messages">Message my care team</button>
+                <button type="button" class="dash-action" data-go="profile">Update my details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <h3>Programs you can add to your cart</h3>
+            <div class="dash-catalog" id="dashCatalog"></div>
+          </div>
+        </section>
+
+        <!-- ================= Consultations ================= -->
+        <section class="dash-panel" id="tab-consultations" role="tabpanel">
+          <div class="dash-card dash-table-wrap">
+            <table class="dash-table">
+              <thead><tr><th>Reference</th><th>Care area</th><th>Date</th><th>Status</th><th></th></tr></thead>
+              <tbody id="consultRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= Orders ================= -->
+        <section class="dash-panel" id="tab-orders" role="tabpanel">
+          <div class="dash-orders" id="orderList"></div>
+        </section>
+
+        <!-- ================= Cart ================= -->
+        <section class="dash-panel" id="tab-cart" role="tabpanel">
+          <div class="dash-cart">
+            <div class="dash-card dash-cart-list" id="cartList"></div>
+            <aside class="dash-card dash-summary">
+              <h3>Order summary</h3>
+              <div class="dash-sum-row"><span>Subtotal</span><strong id="cartSubtotal">&#8377;0</strong></div>
+              <div class="dash-sum-row"><span>Delivery</span><strong>Free</strong></div>
+              <div class="dash-sum-row dash-sum-total"><span>Total</span><strong id="cartTotal">&#8377;0</strong></div>
+              <button type="button" class="dash-primary dash-block" id="cartCheckout">Proceed to checkout</button>
+              <p class="dash-fine">Prescription treatments are dispatched only after your clinician approves them.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================= Messages ================= -->
+        <section class="dash-panel" id="tab-messages" role="tabpanel">
+          <div class="dash-card dash-chat">
+            <div class="dash-thread" id="msgThread"></div>
+            <form class="dash-compose" id="msgForm">
+              <input type="text" id="msgInput" placeholder="Write a message" autocomplete="off">
+              <button type="submit" class="dash-primary">Send</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================= Profile ================= -->
+        <section class="dash-panel" id="tab-profile" role="tabpanel">
+          <form class="dash-card dash-form" id="profileForm">
+            <div class="dash-field"><label for="pfName">Full name</label><input id="pfName" type="text" placeholder="Your full name"></div>
+            <div class="dash-field"><label for="pfPhone">Phone number</label><input id="pfPhone" type="tel" placeholder="9876543210" inputmode="numeric" maxlength="10"></div>
+            <div class="dash-field"><label for="pfEmail">Email for notifications</label><input id="pfEmail" type="email" placeholder="name@example.com"></div>
+            <div class="dash-field"><label for="pfAge">Age</label><input id="pfAge" type="number" placeholder="18+" min="0"></div>
+            <div class="dash-field"><label for="pfDob">Date of birth</label><input id="pfDob" type="date"></div>
+            <div class="dash-field"><label for="pfGender">Gender</label>
+              <select id="pfGender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select>
+            </div>
+            <div class="dash-field dash-wide"><label for="pfAddress">Delivery address</label><textarea id="pfAddress" rows="3" placeholder="House, street, city, PIN code"></textarea></div>
+            <div class="dash-wide"><button type="submit" class="dash-primary">Save changes</button></div>
+          </form>
+        </section>
+
+
+        <!-- ================= Settings ================= -->
+        <section class="dash-panel" id="tab-settings" role="tabpanel">
+          <div class="dash-card dash-settings">
+            <h3>Notifications</h3>
+            <label class="set-row"><span><strong>Care team replies</strong><small>Tell me when a clinician sends a message.</small></span><input type="checkbox" data-set="replies" checked></label>
+            <label class="set-row"><span><strong>Order updates</strong><small>Shipping and delivery status.</small></span><input type="checkbox" data-set="orders" checked></label>
+            <label class="set-row"><span><strong>Refill reminders</strong><small>A nudge before your plan runs out.</small></span><input type="checkbox" data-set="refills" checked></label>
+            <label class="set-row"><span><strong>Offers and news</strong><small>Occasional product updates.</small></span><input type="checkbox" data-set="offers"></label>
+            <h3 class="set-h">Privacy</h3>
+            <label class="set-row"><span><strong>Plain-box packaging</strong><small>No branding on the outside of your parcel.</small></span><input type="checkbox" data-set="plainbox" checked></label>
+            <h3 class="set-h">Account</h3>
+            <div class="set-actions">
+              <button type="button" class="dash-link" id="setClear">Clear my saved visits, cart and messages</button>
+              <button type="button" class="dash-link" id="setSignOut">Log out</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="consult-modal" onclick="handleBackdropClick(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Start your consultation</h3>
+        <button class="modal-close-btn" onclick="closeConsultModal()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 14px; color: #666666;">
+          Select the health category you would like to consult with our medical clinicians about:
+        </p>
+
+        <div class="consult-option-group">
+          <div class="consult-option-card selected" id="opt-weight-loss" onclick="selectConsultOption('Weight Loss')">
+            <div class="consult-option-info">
+              <h5>Weight Loss</h5>
+              <p>GLP-1 treatments, metabolic health, doctor consultations</p>
+            </div>
+            <span class="badge-pill-accent">GLP-1</span>
+          </div>
+
+          <div class="consult-option-card" id="opt-sexual-health" onclick="selectConsultOption('Sexual Health')">
+            <div class="consult-option-info">
+              <h5>Sexual Health</h5>
+              <p>ED medications, discreet packaging, custom dosing</p>
+            </div>
+            <span class="badge-pill-mint">Discreet</span>
+          </div>
+
+          <div class="consult-option-card" id="opt-hair-growth" onclick="selectConsultOption('Hair Growth')">
+            <div class="consult-option-info">
+              <h5>Hair Growth</h5>
+              <p>Personalized topical sprays, finasteride, minoxidil</p>
+            </div>
+            <span class="badge-pill-lemon">Follicle Care</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="button-primary" onclick="closeConsultModal()">Cancel</button>
+        <button class="button-dark" id="btn-modal-proceed" onclick="proceedConsultation()">Continue to questionnaire</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Login Modal -->
+  <div class="login-overlay" id="login-overlay" onclick="if(event.target===this)closeLoginModal()">
+    <div class="login-card">
+      <button class="login-close" onclick="closeLoginModal()" aria-label="Close">&times;</button>
+      <img src="assets/suga_logo.webp?v=3" alt="Suga.health" class="login-logo">
+      <h2 class="login-heading">Welcome back</h2>
+
+      <form class="login-form" id="login-form" novalidate onsubmit="event.preventDefault(); otpSubmit(this)">
+        <div id="otp-step1">
+          <label class="login-label" for="otp-phone">Phone number</label>
+          <div class="login-phone-row">
+            <span class="login-country-code">+91</span>
+            <input type="tel" class="login-input" id="otp-phone" placeholder="9876543210" maxlength="10" inputmode="numeric" autocomplete="tel-national">
+          </div>
+          <p class="otp-err" id="otp-err1" hidden></p>
+          <button type="button" class="login-submit" id="otp-send" onclick="otpSend()">
+            <span>Send OTP</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+
+        <div id="otp-step2" hidden>
+          <label class="login-label" for="otp-code">Enter the 6-digit OTP</label>
+          <p class="otp-sent">Sent to <strong id="otp-sent-to"></strong> <button type="button" class="otp-link" onclick="otpChange()">Change</button></p>
+          <input type="text" class="login-input otp-code" id="otp-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="6-digit OTP">
+          <p class="otp-err" id="otp-err2" hidden></p>
+          <p class="otp-resend"><button type="button" class="otp-link" id="otp-resend" onclick="otpResend()" disabled>Resend OTP</button><span id="otp-timer"></span></p>
+          <p class="otp-demo">Demo mode: no SMS is sent. Enter any 6 digits.</p>
+          <button type="submit" class="login-submit">
+            <span>Verify &amp; sign in</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </form>
+
+      <p class="login-footer">Don't have an account? <a href="javascript:void(0)" onclick="closeLoginModal();openSignupModal()"><strong>Create your account</strong></a></p>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="login-overlay" id="signup-overlay" onclick="if(event.target===this)closeSignupModal()">
+    <div class="login-card login-card-signup">
+      <button class="login-close" onclick="closeSignupModal()" aria-label="Close">&times;</button>
+      <img src="assets/suga_logo.webp?v=3" alt="Suga.health" class="login-logo">
+      <h2 class="login-heading">Create your account</h2>
+
+      <form class="login-form" id="signup-form" onsubmit="event.preventDefault(); completeSignIn('Account created. You are signed in.', this)">
+        <label class="login-label">Name</label>
+        <input type="text" class="login-input" placeholder="Enter your full name" autocomplete="name" style="margin-bottom:18px;">
+
+        <div style="display:grid;grid-template-columns:100px 1fr;gap:12px;margin-bottom:18px;">
+          <div>
+            <label class="login-label">Age</label>
+            <input type="number" class="login-input" placeholder="18+" min="18">
+          </div>
+          <div>
+            <label class="login-label">Date of birth</label>
+            <input type="date" class="login-input">
+          </div>
+        </div>
+
+        <label class="login-label">Gender</label>
+        <select class="login-input" style="margin-bottom:18px;color:#1a1a1a;appearance:auto;">
+          <option value="" disabled selected>Select gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+          <option>Prefer not to say</option>
+        </select>
+
+        <label class="login-label">Email for notifications <span class="login-optional">(optional)</span></label>
+        <input type="email" class="login-input" placeholder="name@example.com" autocomplete="email" style="margin-bottom:18px;">
+
+        <label class="login-label">Phone number</label>
+        <div class="login-phone-row" style="margin-bottom:18px;">
+          <span class="login-country-code">+91</span>
+          <input type="tel" class="login-input" placeholder="9876543210" maxlength="10" inputmode="numeric" autocomplete="tel-national">
+        </div>
+
+        <button type="button" class="login-otp-btn" onclick="showToast('OTP sent to your phone!')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          <span>Click for OTP verification</span>
+        </button>
+
+        <button type="submit" class="login-submit" style="margin-top:14px;">
+          <span>Create Account</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+
+      <p class="login-footer">Already have an account? <a href="javascript:void(0)" onclick="closeSignupModal();openLoginModal()"><strong>Sign in</strong></a></p>
+    </div>
+  </div>
+
+  <script>
+    function openLoginModal(){ document.getElementById('login-overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeLoginModal(){ document.getElementById('login-overlay').classList.remove('open'); document.body.style.overflow=''; }
+    function togglePw(){ var p=document.getElementById('login-pw'); p.type = p.type==='password'?'text':'password'; }
+    function openSignupModal(){ document.getElementById('signup-overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeSignupModal(){ document.getElementById('signup-overlay').classList.remove('open'); document.body.style.overflow=''; }
+  </script>
+
+  <script src="app.js?v=27"></script>
+  <script src="dashboard.js?v=3"></script>
+  <script src="idle.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+/* ==========================================================================
+   Hair Growth page
+   ========================================================================== */
+.hg-page { font-family: "Inter", var(--font-family-default); color: #111; background: #fff; }
+
+.hg-eyebrow {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 18px;
+}
+.hg-center { text-align: center; }
+.hg-h2 {
+  font-size: clamp(34px, 4.2vw, 50px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  color: #0a0a0a;
+  margin: 0 0 24px;
+}
+.hg-sub { font-size: 18px; line-height: 1.6; color: #222; max-width: 700px; margin: 0 auto 56px; }
+
+/* ---- hero ---- */
+.hg-hero { border-bottom: 1px solid #e6e6e4; padding: 10px 32px; }
+.hg-hero-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  min-height: 420px;
+}
+.hg-hero-title {
+  font-size: clamp(38px, 4.4vw, 58px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  color: #0a0a0a;
+  margin: 0 0 30px;
+  max-width: 780px;
+}
+.hg-hero-sub { font-size: 19px; line-height: 1.6; color: #1a1a1a; max-width: 780px; margin: 0; }
+.hg-hero-visual {
+  height: 414px;
+  border-radius: 32px;
+  overflow: hidden;
+  background: #f0efec;
+  box-shadow: 0 14px 40px rgba(20, 20, 20, 0.08);
+}
+.hg-hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---- follicular biology ---- */
+.hg-biology { background: #fafafa; padding: 96px 32px 104px; }
+.hg-biology-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 64px;
+  align-items: start;
+}
+.hg-biology-left { position: sticky; top: 110px; }
+.hg-biology-left .hg-h2 { max-width: 480px; margin-bottom: 26px; }
+.hg-lead { font-size: 18px; line-height: 1.65; color: #111; max-width: 500px; margin: 0 0 34px; }
+.hg-fact { background: #fff; border: 1px solid #e4e4e2; padding: 24px 24px 26px; max-width: 496px; }
+.hg-fact strong { display: block; font-size: 14.5px; font-weight: 700; margin-bottom: 14px; }
+.hg-fact p { font-size: 15.5px; line-height: 1.7; color: #555; margin: 0; }
+
+.hg-biology-right { display: flex; flex-direction: column; gap: 24px; }
+.hg-mech {
+  background: #fff;
+  border: 1px solid #e4e4e2;
+  border-radius: 4px;
+  padding: 32px 32px 34px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.hg-mech.is-active { border-color: #0a0a0a; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
+.hg-mech-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.hg-pill { font-size: 14.5px; font-weight: 600; background: #f1f1ef; border: 1px solid #e6e6e3; border-radius: 999px; padding: 8px 14px; }
+.hg-num { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 13.5px; font-weight: 700; color: #aaa; }
+.hg-mech h3 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; color: #0a0a0a; margin: 0 0 14px; }
+.hg-mech p { font-size: 17px; line-height: 1.65; color: #222; margin: 0; }
+
+/* ---- comparison ---- */
+.hg-compare { padding: 104px 32px 108px; }
+.hg-compare-inner { max-width: 1280px; margin: 0 auto; }
+.hg-compare-grid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #e4e4e2; border-radius: 4px; overflow: hidden; }
+.hg-panel {
+  padding: 34px 32px 38px;
+  background: #fafafa;
+  color: #111;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.45s ease, color 0.45s ease;
+}
+.hg-panel-label { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8a8a86; margin-bottom: 14px; transition: color 0.45s; }
+.hg-panel h3 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.12; margin: 0 0 18px; }
+.hg-panel p { font-size: 17px; line-height: 1.7; margin: 0 0 22px; max-width: 520px; }
+.hg-panel ul { list-style: none; margin: 0; padding: 0; }
+.hg-panel li { position: relative; padding-left: 22px; font-size: 17px; line-height: 1.5; margin-bottom: 13px; opacity: 0.85; }
+.hg-panel li::before { content: "\2713"; position: absolute; left: 0; top: 1px; font-size: 14px; }
+.hg-panel.is-active { background: #0a0a0a; color: #fff; }
+.hg-panel.is-active .hg-panel-label { color: #cfcfcb; }
+.hg-panel.is-active li { opacity: 1; }
+
+/* ---- growth cycle ---- */
+.hg-cycle { background: #fafafa; padding: 100px 32px 108px; }
+.hg-cycle-inner { max-width: 1060px; margin: 0 auto; }
+.hg-cycle .hg-h2 { margin-bottom: 52px; }
+.hg-cycle-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.hg-step {
+  background: #fff;
+  border: 1px solid #e4e4e2;
+  border-radius: 4px;
+  padding: 32px 32px 34px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.hg-step.is-active { border-color: #0a0a0a; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
+.hg-step-pill { display: inline-block; font-size: 14px; font-weight: 700; text-transform: uppercase; background: #f1f1ef; color: #111; border-radius: 999px; padding: 9px 14px; margin-bottom: 20px; transition: background 0.3s, color 0.3s; }
+.hg-step.is-active .hg-step-pill { background: #0a0a0a; color: #fff; }
+.hg-step h4 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 12px; color: #0a0a0a; }
+.hg-step p { font-size: 16.5px; line-height: 1.65; color: #222; margin: 0; }
+
+/* ---- closing CTA ---- */
+.hg-cta { padding: 104px 32px 112px; text-align: center; }
+.hg-cta-inner { max-width: 760px; margin: 0 auto; }
+.hg-cta-title { font-size: clamp(34px, 4.4vw, 54px); font-weight: 700; line-height: 1.08; letter-spacing: -0.045em; color: #0a0a0a; margin: 0 0 24px; }
+.hg-cta-sub { font-size: 18px; line-height: 1.65; color: #1a1a1a; margin: 0 0 34px; }
+.hg-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  background: #c8102e;
+  border: 0;
+  border-radius: 999px;
+  padding: 18px 30px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.hg-cta-btn:hover { background: #a80d26; transform: translateY(-1px); }
+
+@media (max-width: 900px) {
+  .hg-hero { padding: 36px 16px; }
+  .hg-hero-inner { grid-template-columns: 1fr; gap: 28px; min-height: 0; }
+  .hg-hero-visual { height: 280px; }
+  .hg-biology { padding: 56px 16px 64px; }
+  .hg-biology-inner { grid-template-columns: 1fr; gap: 36px; }
+  .hg-biology-left { position: static; }
+  .hg-compare { padding: 64px 16px 68px; }
+  .hg-compare-grid { grid-template-columns: 1fr; }
+  .hg-cycle { padding: 64px 16px 68px; }
+  .hg-cycle-grid { grid-template-columns: 1fr; }
+  .hg-cta { padding: 64px 16px 72px; }
+}
+
+/* ==========================================================================
+   Weight loss page: available formulations
+   ========================================================================== */
+.hg-forms { padding: 100px 32px 104px; }
+.hg-forms-inner { max-width: 1280px; margin: 0 auto; }
+.hg-forms .hg-h2 { margin-bottom: 56px; }
+.hg-forms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.hg-form {
+  background: #fff;
+  border: 1px solid #e4e4e2;
+  border-radius: 4px;
+  padding: 40px 40px 42px;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.hg-form.is-active { border-color: #0a0a0a; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
+.hg-form-pill {
+  align-self: flex-start;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: #ebebe9;
+  color: #111;
+  border-radius: 999px;
+  padding: 9px 14px;
+  margin-bottom: 20px;
+}
+.hg-form-pill-dark { background: #0a0a0a; color: #fff; }
+.hg-form h3 { font-size: clamp(30px, 3vw, 38px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin: 0 0 16px; color: #0a0a0a; }
+.hg-form p { font-size: 17.5px; line-height: 1.65; color: #1a1a1a; margin: 0 0 26px; }
+.hg-form ul { list-style: none; margin: 0 0 34px; padding: 0; }
+.hg-form li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.5; color: #333; margin-bottom: 14px; }
+.hg-form li::before { content: "\2713"; position: absolute; left: 0; top: 1px; font-size: 14px; color: #555; }
+.hg-form-btn {
+  margin-top: auto;
+  height: 52px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  background: #121212;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.hg-form-btn:hover { background: #000; transform: translateY(-1px); }
+.hg-compare-wl .hg-panel { padding-bottom: 42px; }
+.hg-compare-wl .hg-panel p { margin-bottom: 0; }
+@media (max-width: 900px) {
+  .hg-forms { padding: 64px 16px 68px; }
+  .hg-forms-grid { grid-template-columns: 1fr; gap: 20px; }
+  .hg-form { padding: 28px 22px 30px; }
+}
+
+/* ==========================================================================
+   Sexual health page
+   ========================================================================== */
+.hg-coverage { background: #fafafa; padding: 100px 32px 108px; }
+.hg-coverage-inner { max-width: 1280px; margin: 0 auto; }
+.hg-coverage .hg-h2 { margin-bottom: 52px; }
+.hg-cover-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.hg-cover {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e4e4e2;
+  border-radius: 4px;
+  padding: 32px 32px 34px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.hg-cover.is-active { border-color: #0a0a0a; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
+.hg-cover-pill {
+  align-self: flex-start;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #f1f1ef;
+  border: 1px solid #e6e6e3;
+  border-radius: 999px;
+  padding: 8px 13px;
+  margin-bottom: 26px;
+}
+.hg-cover h3 { font-size: clamp(28px, 2.7vw, 36px); font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; color: #0a0a0a; margin: 0 0 18px; }
+.hg-cover p { font-size: 17.5px; line-height: 1.55; color: #1a1a1a; margin: 0 0 30px; }
+.hg-cover-foot { margin-top: auto; border-top: 1px solid #efefed; padding-top: 22px; }
+.hg-cover-foot span { display: block; font-size: 16px; font-weight: 500; color: #111; margin-bottom: 16px; }
+.hg-cover-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+  background: #fff;
+  border: 1px solid #c9c9c6;
+  border-radius: 999px;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.hg-cover-btn:hover { background: #f3f3f1; border-color: #111; }
+
+.hg-insight { padding: 104px 32px 108px; }
+.hg-insight-inner { max-width: 1024px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.hg-insight .hg-h2 { max-width: 420px; margin-bottom: 22px; }
+.hg-insight-text p { font-size: 17px; line-height: 1.65; color: #111; margin: 0 0 16px; max-width: 580px; }
+.hg-stat { background: #0a0a0a; color: #fff; border-radius: 4px; padding: 38px 32px 36px; text-align: center; margin-top: 20px; }
+.hg-stat-number { display: block; font-size: clamp(44px, 4.6vw, 58px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 14px; }
+.hg-stat-label { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #d4d4d0; margin-bottom: 20px; }
+.hg-stat p { font-size: 16.5px; line-height: 1.65; margin: 0; }
+
+.hg-privacy { background: #fafafa; padding: 92px 32px 100px; }
+.hg-privacy-inner { max-width: 1280px; margin: 0 auto; }
+.hg-privacy .hg-h2 { margin-bottom: 48px; }
+.hg-priv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.hg-priv {
+  background: #fff;
+  border: 1px solid #e4e4e2;
+  border-radius: 4px;
+  padding: 32px 32px 36px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.hg-priv:hover, .hg-priv.is-active { border-color: #0a0a0a; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
+.hg-priv-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #f1f1ef; color: #111; margin-bottom: 26px; }
+.hg-priv h3 { font-size: clamp(26px, 2.5vw, 32px); font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; color: #0a0a0a; margin: 0 0 14px; }
+.hg-priv p { font-size: 17px; line-height: 1.6; color: #1a1a1a; margin: 0; }
+
+@media (max-width: 900px) {
+  .hg-coverage { padding: 64px 16px 68px; }
+  .hg-cover-grid { grid-template-columns: 1fr; gap: 20px; }
+  .hg-insight { padding: 56px 16px 60px; }
+  .hg-insight-inner { grid-template-columns: 1fr; }
+  .hg-privacy { padding: 56px 16px 64px; }
+  .hg-priv-grid { grid-template-columns: 1fr; gap: 20px; }
+}

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start your consultation — Suga.health</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="consult.css?v=7">
+</head>
+<body>
+
+  <header class="cx-top">
+    <div class="cx-top-in">
+      <a class="cx-back" href="index.html" aria-label="Back to home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Home</span>
+      </a>
+      <a class="cx-logo" href="index.html" aria-label="Suga.health home"><img src="assets/suga_logo.webp?v=3" alt="Suga.health"></a>
+      <span class="cx-secure" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>Private</span>
+      </span>
+    </div>
+    <div class="cx-progress" role="progressbar" aria-label="Form progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="cxBar"></i></div>
+  </header>
+
+  <main class="cx-wrap">
+    <div class="cx-grid">
+
+      <form class="cx-form" id="cxForm" novalidate autocomplete="on">
+        <div class="cx-intro">
+          <span class="cx-kicker">Suga.health — confidential patient intake</span>
+          <h1 id="cxTitle">Start your consultation</h1>
+          <p id="cxLead">One short form, about 10 minutes. A licensed clinician reads every answer before anything is prescribed.</p>
+        </div>
+
+        <!-- 1 · goal -->
+        <section class="cx-sec" id="sGoal" aria-labelledby="hGoal">
+          <header class="cx-sec-head"><span class="cx-num"></span><h2 id="hGoal">What brings you in today?</h2></header>
+          <div class="cx-goals" id="goalPicker" role="radiogroup" aria-label="Treatment area">
+            <button type="button" class="cx-goal" role="radio" aria-checked="false" data-area="Weight Loss">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 9.5a5 5 0 0 1 7 0"/><path d="M12 10.5l1.5-1.2"/></svg>
+              <b>Weight loss</b>
+            </button>
+            <button type="button" class="cx-goal" role="radio" aria-checked="false" data-area="Hair Growth">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20c0-6 1-11 3-15"/><path d="M12 20c0-6 0-11 0-15"/><path d="M17 20c0-6-1-11-3-15"/></svg>
+              <b>Hair growth</b>
+            </button>
+            <button type="button" class="cx-goal" role="radio" aria-checked="false" data-area="Sexual Health">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+              <b>Sexual health</b>
+            </button>
+          </div>
+          <div class="cx-locked" id="goalLocked" hidden>
+            <div><small>Your treatment area</small><strong id="goalName"></strong></div>
+            <a href="consult.html" class="cx-link">Choose a different area</a>
+          </div>
+          <p class="cx-err" data-err="goal" hidden></p>
+        </section>
+
+        <!-- area specific questions (filled by script) -->
+        <section class="cx-sec" id="sArea" hidden aria-labelledby="hArea">
+          <header class="cx-sec-head"><span class="cx-num"></span><h2 id="hArea"></h2></header>
+          <p class="cx-hint" id="areaHint"></p>
+          <div id="areaQs"></div>
+        </section>
+
+        <!-- about you -->
+        <section class="cx-sec" id="sAbout" aria-labelledby="hAbout">
+          <header class="cx-sec-head"><span class="cx-num"></span><h2 id="hAbout">A little about you</h2></header>
+          <div class="cx-field" data-f="name">
+            <label for="fName">Full name <em>*</em></label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="As it appears on your ID">
+            <p class="cx-err" hidden></p>
+          </div>
+          <div class="cx-field" data-f="email">
+            <label for="fEmail">Email <em>*</em></label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+            <p class="cx-err" hidden></p>
+          </div>
+          <div class="cx-field" data-f="phone">
+            <label for="fPhone">Phone number <em>*</em></label>
+            <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210">
+            <p class="cx-err" hidden></p>
+          </div>
+          <div class="cx-field cx-half" data-f="age">
+            <label for="fAge">Age <em>*</em></label>
+            <input id="fAge" name="age" type="number" inputmode="numeric" min="0" max="120" placeholder="Years">
+            <p class="cx-err" hidden></p>
+          </div>
+          <div class="cx-field" data-f="sex">
+            <label id="lSex">Sex at birth <em>*</em></label>
+            <div class="cx-chips" role="radiogroup" aria-labelledby="lSex" id="sexChips">
+              <button type="button" class="cx-chip" role="radio" aria-checked="false" data-v="Female">Female</button>
+              <button type="button" class="cx-chip" role="radio" aria-checked="false" data-v="Male">Male</button>
+              <button type="button" class="cx-chip" role="radio" aria-checked="false" data-v="Other">Other</button>
+            </div>
+            <p class="cx-err" hidden></p>
+          </div>
+        </section>
+
+        <!-- body -->
+        <section class="cx-sec" id="sBody" aria-labelledby="hBody">
+          <header class="cx-sec-head"><span class="cx-num"></span><h2 id="hBody">Your body</h2></header>
+          <div class="cx-field" data-f="units">
+            <label id="lUnits">Units</label>
+            <div class="cx-chips cx-chips-2" role="radiogroup" aria-labelledby="lUnits" id="unitChips">
+              <button type="button" class="cx-chip is-on" role="radio" aria-checked="true" data-v="metric">Metric (cm, kg)</button>
+              <button type="button" class="cx-chip" role="radio" aria-checked="false" data-v="imperial">Imperial (ft, lb)</button>
+            </div>
+          </div>
+          <div class="cx-row">
+            <div class="cx-field" data-f="height" id="heightMetric">
+              <label for="fCm">Height (cm) <em>*</em></label>
+              <input id="fCm" type="number" inputmode="decimal" placeholder="e.g. 172">
+              <p class="cx-err" hidden></p>
+            </div>
+            <div class="cx-field" data-f="heightImp" id="heightImp" hidden>
+              <label for="fFt">Height <em>*</em></label>
+              <div class="cx-pair"><input id="fFt" type="number" inputmode="numeric" placeholder="Feet"><input id="fIn" type="number" inputmode="numeric" placeholder="Inches"></div>
+              <p class="cx-err" hidden></p>
+            </div>
+            <div class="cx-field" data-f="weight">
+              <label for="fKg" id="lWeight">Weight (kg) <em>*</em></label>
+              <input id="fKg" type="number" inputmode="decimal" placeholder="e.g. 84">
+              <p class="cx-err" hidden></p>
+            </div>
+          </div>
+          <div class="cx-field cx-half" id="goalWeightF" hidden>
+            <label for="fGoal" id="lGoalW">Goal weight (kg) <span>optional</span></label>
+            <input id="fGoal" type="number" inputmode="decimal" placeholder="e.g. 72">
+          </div>
+        </section>
+
+        <!-- medical history -->
+        <section class="cx-sec" id="sHistory" aria-labelledby="hHist">
+          <header class="cx-sec-head"><span class="cx-num"></span><h2 id="hHist">Medical history</h2></header>
+          <div class="cx-field" data-f="conds">
+            <label for="condIn">Current medical conditions</label>
+            <div class="cx-tags" id="condTags"></div>
+            <input id="condIn" type="text" enterkeyhint="done" placeholder="e.g. diabetes, thyroid, PCOS">
+            <label class="cx-check"><input type="checkbox" id="noConds"><span>No current medical conditions</span></label>
+            <p class="cx-err" hidden></p>
+          </div>
+          <div class="cx-field">
+            <label for="fSurg">Surgical history <span>optional</span></label>
+            <textarea id="fSurg" rows="2" placeholder="e.g. Appendix removal (2015), C-section (2019) — or leave blank"></textarea>
+          </div>
+          <div class="cx-field">
+            <label id="lFam">Family history <span>select any that apply</span></label>
+            <div class="cx-chips cx-chips-wrap" id="famChips" role="group" aria-labelledby="lFam"></div>
+          </div>
+          <div class="cx-field">
+            <label for="fFam">Anything to add about family history? <span>optional</span></label>
+            <textarea id="fFam" rows="2" placeholder="e.g. Father had a heart attack at 52"></textarea>
+          </div>
+        </section>
+
+        <!-- medications -->
+        <section class="cx-sec" id="sMeds" aria-labelledby="hMeds">
+          <header class="cx-sec-head"><span class="cx-num"></span><h2 id="hMeds">Medications &amp; allergies</h2></header>
+          <div class="cx-field" data-f="meds">
+            <label for="medIn">Current medications</label>
+            <div class="cx-tags" id="medTags"></div>
+            <input id="medIn" type="text" enterkeyhint="done" placeholder="Type a medicine and press Enter">
+            <label class="cx-check"><input type="checkbox" id="noMeds"><span>I do not take any medications</span></label>
+            <p class="cx-err" hidden></p>
+          </div>
+          <div class="cx-field" data-f="alg">
+            <label for="algIn">Allergies</label>
+            <div class="cx-tags" id="algTags"></div>
+            <input id="algIn" type="text" enterkeyhint="done" placeholder="e.g. penicillin — or “no”">
+            <p class="cx-err" hidden></p>
+          </div>
+        </section>
+
+        <!-- last things -->
+        <section class="cx-sec" id="sLast" aria-labelledby="hLast">
+          <header class="cx-sec-head"><span class="cx-num"></span><h2 id="hLast">Last things</h2></header>
+          <div class="cx-field">
+            <label for="fNotes">Anything else your doctor should know? <span>optional</span></label>
+            <textarea id="fNotes" rows="3" placeholder="Sleep, stress, past attempts, worries — anything you’d tell a doctor behind a closed door"></textarea>
+          </div>
+          <div class="cx-field">
+            <label for="fAddr">Delivery address <span>optional — you can add it later</span></label>
+            <input id="fAddr" type="text" autocomplete="street-address" placeholder="House, street, area">
+          </div>
+          <div class="cx-row">
+            <div class="cx-field"><label for="fCity">City</label><input id="fCity" type="text" autocomplete="address-level2" placeholder="City"></div>
+            <div class="cx-field"><label for="fPin">PIN code</label><input id="fPin" type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6 digits"></div>
+          </div>
+          <div class="cx-field">
+            <label for="fState">State</label>
+            <select id="fState" autocomplete="address-level1"><option value="">Select state</option></select>
+          </div>
+
+          <div class="cx-consents" data-f="consent">
+            <label class="cx-consent"><input type="checkbox" id="c1"><span><b>My answers are accurate</b>I confirm the information I provided is true and complete to the best of my knowledge.</span></label>
+            <label class="cx-consent"><input type="checkbox" id="c2"><span><b>I consent to telehealth care</b>I understand my consultation will be reviewed remotely by a licensed physician who may contact me for more detail.</span></label>
+            <label class="cx-consent"><input type="checkbox" id="c3"><span><b>I accept the privacy terms</b>My health information is stored securely and shared only with my care team.</span></label>
+            <p class="cx-err" hidden></p>
+          </div>
+
+          <div class="cx-submit">
+            <button type="submit" class="cx-btn" id="cxSubmit">Send to my doctor</button>
+            <p class="cx-foot">A licensed physician reviews every consultation, usually within 24 hours.</p>
+            <p class="cx-err" id="formErr" hidden></p>
+          </div>
+        </section>
+      </form>
+
+      <aside class="cx-chart" aria-label="Your chart">
+        <div class="cx-chart-card">
+          <h3>Your chart</h3>
+          <dl id="chart">
+            <div><dt>Goal</dt><dd data-c="goal">—</dd></div>
+            <div><dt>Name</dt><dd data-c="name">—</dd></div>
+            <div><dt>Contact</dt><dd data-c="contact">—</dd></div>
+            <div><dt>Age / sex</dt><dd data-c="agesex">—</dd></div>
+            <div><dt>Height / weight</dt><dd data-c="hw">—</dd></div>
+            <div><dt>BMI</dt><dd data-c="bmi">—</dd></div>
+            <div><dt>Conditions</dt><dd data-c="conds">—</dd></div>
+            <div><dt>Medications</dt><dd data-c="meds">—</dd></div>
+            <div><dt>Allergies</dt><dd data-c="alg">—</dd></div>
+          </dl>
+          <p class="cx-chart-foot">A real doctor reads every line.</p>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- confirmation -->
+    <section class="cx-done" id="cxDone" hidden>
+      <div class="cx-done-card">
+        <span class="cx-done-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <h2>Sent to your doctor</h2>
+        <p class="cx-done-lead" id="doneLead"></p>
+        <div class="cx-done-ref"><small>Reference</small><strong id="doneId"></strong></div>
+        <ul class="cx-flags" id="doneFlags" hidden></ul>
+        <div class="cx-done-next">
+          <b>What happens next</b>
+          <ol>
+            <li>A licensed clinician reviews your answers, usually within 24 hours.</li>
+            <li>If a treatment is right for you, they prescribe it. If not, they explain why.</li>
+            <li>You can message your care team any time from your account.</li>
+          </ol>
+        </div>
+        <a class="cx-btn" href="dashboard.html#consultations">Go to my account</a>
+        <a class="cx-link cx-center" href="index.html">Back to home</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="cx-toast" id="cxToast" role="status" hidden></div>
+  <script src="consult.js?v=14"></script>
+  <script src="idle.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Glassmorphism buttons (site-wide)
+   Frosted translucent fill + backdrop blur + thin light border + soft shadow.
+   No colour gradients, no glow behind the buttons.
+   Loaded after every other stylesheet so it wins over each section's own button styles.
+   ========================================================================== */
+
+/* ---- shared glass behaviour ---- */
+.button-dark, .button-primary,
+.suga-option-pill, .suga-option-cta,
+.hg-form-btn, .login-submit:not(:disabled),
+.clinical-pathways-btn-red, .milestones-cta, .doc-credentials-btn, .opt-btn-red, .end-cta-btn, .hg-cta-btn,
+.clinical-pathways-btn-outline, .opt-btn-outline, .hg-cover-btn, .doc-arrow-btn, .doc-modal-secondary {
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* hero option buttons keep their size and grid, with a plain white background behind them */
+.suga-hero-options { gap: 14px; }
+.suga-option-pill, .suga-option-cta {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  font-family: inherit;
+  border-radius: 999px;
+}
+
+/* ---- light glass: secondary / outline buttons ---- */
+.button-primary, .suga-option-pill,
+.clinical-pathways-btn-outline, .opt-btn-outline, .hg-cover-btn, .doc-arrow-btn, .doc-modal-secondary {
+  color: #14161c;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 1px rgba(31, 58, 95, 0.16), 0 8px 24px rgba(31, 38, 100, 0.12);
+}
+.button-primary:hover, .suga-option-pill:hover,
+.clinical-pathways-btn-outline:hover, .opt-btn-outline:hover, .hg-cover-btn:hover, .doc-arrow-btn:hover, .doc-modal-secondary:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(31, 58, 95, 0.3), 0 12px 28px rgba(31, 38, 100, 0.18);
+}
+
+/* ---- dark glass: header "Get started", assess buttons, sign in ---- */
+.button-dark, .hg-form-btn, .login-submit:not(:disabled) {
+  color: #fff;
+  background: rgba(18, 20, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.button-dark:hover, .hg-form-btn:hover, .login-submit:not(:disabled):hover {
+  background: rgba(18, 20, 28, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+/* ---- red glass: primary calls to action ---- */
+.suga-option-cta,
+.clinical-pathways-btn-red, .milestones-cta, .doc-credentials-btn, .opt-btn-red, .end-cta-btn, .hg-cta-btn {
+  color: #fff;
+  background: rgba(200, 16, 46, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 24px rgba(200, 16, 46, 0.3);
+  text-shadow: none;
+}
+.suga-option-cta:hover,
+.clinical-pathways-btn-red:hover, .milestones-cta:hover, .doc-credentials-btn:hover, .opt-btn-red:hover, .end-cta-btn:hover, .hg-cta-btn:hover {
+  background: rgba(200, 16, 46, 0.94);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(200, 16, 46, 0.4);
+}
+
+/* pressed state */
+.button-dark:active, .button-primary:active, .suga-option-pill:active, .suga-option-cta:active,
+.hg-form-btn:active, .login-submit:not(:disabled):active,
+.clinical-pathways-btn-red:active, .milestones-cta:active, .doc-credentials-btn:active, .opt-btn-red:active, .end-cta-btn:active, .hg-cta-btn:active,
+.clinical-pathways-btn-outline:active, .opt-btn-outline:active, .hg-cover-btn:active, .doc-arrow-btn:active, .doc-modal-secondary:active {
+  transform: translateY(0) scale(0.985);
+}
+.suga-option-pill:focus-visible, .suga-option-cta:focus-visible { outline: 3px solid rgba(47, 111, 214, 0.45); outline-offset: 3px; }

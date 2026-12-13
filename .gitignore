@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+*.log
+.vercel/
+.DS_Store
+Thumbs.db
+
+# Prisma's generated client is rebuilt by `npm install` (postinstall)
+suga-health-app/server/src/generated/
+
+# local backups of the four original repos' git history (not part of this repo)
+.original-repos/
+
+# Claude Code per-machine settings
+.claude/settings.local.json
+
+# screenshots written by tools/browser-tests
+tools/browser-tests/parity/
+tools/parity/

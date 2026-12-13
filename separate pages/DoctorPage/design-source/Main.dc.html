@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suga.Health Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1A1A1A}a:hover{color:rgba(26,26,26,0.7)}
+*{box-sizing:border-box}
+button,input,textarea{font-family:inherit}
+:focus-visible{outline:2px solid #1A1A1A;outline-offset:2px;box-shadow:0 0 0 2px #FFFFFF}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.shell{min-height:100vh;min-height:100dvh}
+.sb{background:#F3F5F6;border-right:1px solid rgba(26,26,26,0.1);padding:28px 20px;display:flex;flex-direction:column;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px;text-decoration:none;color:#1A1A1A}
+.logo:hover{color:#1A1A1A}
+.nav{display:flex;flex-direction:column;gap:4px}
+.navlink{position:relative;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:#1A1A1A;font-weight:500;font-size:15px;line-height:1.3;text-decoration:none}
+.navlink:hover{background:#EEE9E4;color:#1A1A1A}
+.navlink.on,.navlink.on:hover{background:#1A1A1A;color:#FFFFFF;font-weight:600}
+.navlink svg{flex:0 0 auto}
+.navlabel{flex:1 1 auto}
+.navshort{display:none}
+.cnt{font-size:12px;font-weight:600;line-height:18px;background:#FF5252;color:#1A1A1A;border-radius:999px;padding:0 8px}
+.navlink.on .cnt{background:#F8FFA1;color:#1A1A1A}
+.docbox{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:#FFFFFF}
+.main{padding:32px 40px 64px}
+.mtop,.msearch,.ph{display:none}
+.mlogo{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:#1A1A1A}
+.mlogo:hover{color:#1A1A1A}
+.mav{position:relative;flex:0 0 auto;width:40px;height:40px;border-radius:999px;background:#EEE9E4;color:#1A1A1A;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.search{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;height:46px;padding:0 18px;border:1.5px solid rgba(26,26,26,0.3);border-radius:999px;background:#FFFFFF;color:#1A1A1A}
+.search:focus-within{outline:2px solid #1A1A1A;outline-offset:2px}
+.search input{flex:1 1 auto;min-width:0;border:none;outline:none;background:transparent;font-size:15px;color:#1A1A1A}
+input::placeholder{color:rgba(26,26,26,0.65)}
+.iconbtn{position:relative;flex:0 0 auto;width:46px;height:46px;border-radius:999px;border:1.5px solid rgba(26,26,26,0.3);background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#1A1A1A}
+.iconbtn:hover{background:#EEE9E4}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;line-height:20px;border-radius:999px;padding:1px 10px;white-space:nowrap;color:#1A1A1A}
+.b-sample{border:1px solid rgba(26,26,26,0.35)}
+.b-private{background:#EEE9E4}
+.card{background:#FFFFFF;border:1px solid rgba(26,26,26,0.1);border-radius:20px;min-width:0}
+.panel{background:#F3F5F6;border-radius:16px;color:#1A1A1A}
+.muted{color:rgba(26,26,26,0.7)}
+.btn{height:46px;padding:0 22px;border-radius:999px;border:1.5px solid #1A1A1A;background:#1A1A1A;color:#FFFFFF;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none}
+.btn:hover{background:rgba(26,26,26,0.85);border-color:rgba(26,26,26,0.85);color:#FFFFFF}
+.btn2{height:46px;padding:0 22px;border-radius:999px;border:1.5px solid #1A1A1A;background:transparent;color:#1A1A1A;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none}
+.btn2:hover{background:#EEE9E4;color:#1A1A1A}
+.btn:disabled,.btn2:disabled{cursor:default}
+.sm{height:38px;padding:0 16px;font-size:14px}
+.chip{display:inline-flex;align-items:center;flex:0 0 auto;font-size:12px;font-weight:600;line-height:18px;border-radius:999px;padding:2px 10px;white-space:nowrap;border:1px solid transparent}
+.ch-new{background:#F8FFA1;border-color:rgba(26,26,26,0.2);color:#1A1A1A}
+.ch-consult{background:#1A1A1A;border-color:#1A1A1A;color:#FFFFFF}
+.ch-rx{background:#EEE9E4;border-color:#1A1A1A;color:#1A1A1A}
+.ch-done{background:#CFEADD;border-color:#CFEADD;color:#1A1A1A}
+.ch-alert{background:#FF5252;border-color:#FF5252;color:#1A1A1A}
+.ch-none{background:#EEE9E4;border-color:#EEE9E4;color:#1A1A1A}
+.tag{display:inline-flex;align-items:center;flex:0 0 auto;font-size:12px;font-weight:500;line-height:18px;border-radius:999px;padding:2px 10px;background:#EEE9E4;color:#1A1A1A;white-space:nowrap}
+.t-hg{background:#F1FDA6}
+.t-sh{background:#CFEADD}
+.av{flex:0 0 auto;width:42px;height:42px;border-radius:999px;background:#EEE9E4;color:#1A1A1A;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.field{border:1.5px solid rgba(26,26,26,0.3);border-radius:14px;padding:13px 16px;font-size:15px;background:#FFFFFF;color:#1A1A1A;overflow-wrap:anywhere}
+.backbtn{align-self:flex-start;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 8px;margin-left:-8px;border-radius:999px;border:none;background:transparent;color:#1A1A1A;font-size:16px;font-weight:600;cursor:pointer}
+.backbtn:hover{background:#EEE9E4}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.row:hover{background:rgba(238,233,228,0.6)}
+.acts,.rxbtns{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:1180px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1181px) and (max-width:1365px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+@media (min-width:768px) and (max-width:1023px){
+.stats{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px !important}
+.stats > div{padding:18px !important}
+}
+@media (min-width:768px) and (max-width:1023px){
+.sb{flex:0 0 88px !important;padding:20px 8px;gap:20px}
+.logo{justify-content:center;padding:0}
+.logo-word{display:none}
+.logoimg{width:72px !important}
+.navlink{flex-direction:column;justify-content:center;gap:4px;padding:10px 2px;font-size:11px;text-align:center}
+.navlabel{display:none}
+.navshort{display:block}
+.cnt{position:absolute;top:4px;left:50%;margin-left:6px;padding:0 5px;font-size:10px;line-height:15px}
+.docbox{justify-content:center;padding:0;background:none}
+.doctext{display:none}
+.main{flex:1 1 0 !important;padding:28px 24px 56px}
+}
+@media (max-width:767px){
+.sb{display:contents}
+.sb > .logo,.docbox{display:none}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#FFFFFF;border-top:1px solid rgba(26,26,26,0.1)}
+.navlink{flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:6px 2px;font-size:12px;text-align:center}
+.navlink.on,.navlink.on:hover{background:transparent;color:#1A1A1A;font-weight:600}
+.navlink svg{padding:3px 14px;box-sizing:content-box;border-radius:999px}
+.navlink.on svg{background:#F8FFA1}
+.navlink.on .cnt{background:#FF5252;color:#1A1A1A}
+.navlabel{display:none}
+.navshort{display:block}
+.cnt{position:absolute;top:2px;left:50%;margin-left:4px;min-width:16px;padding:0 5px;font-size:10px;line-height:16px;text-align:center}
+.main{flex:1 1 100% !important;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+.mtop{display:flex;position:sticky;top:0;z-index:30;align-items:center;justify-content:space-between;gap:8px;margin:0 -16px 20px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:#F3F5F6;border-bottom:1px solid rgba(26,26,26,0.1)}
+.msearch{display:block;margin:-8px 0 20px}
+.ph{display:inline-flex}
+.hdr-tools{display:none !important}
+.hdr{margin-bottom:24px !important}
+.ttl{font-size:28px !important}
+.subl{flex-direction:column;align-items:flex-start !important}
+.bt{font-size:16px !important}
+.search input{font-size:16px}
+.sm{height:44px}
+.stats{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;gap:12px !important;margin:0 -16px 24px !important;padding:0 16px 4px;scrollbar-width:none}
+.stats::-webkit-scrollbar{display:none}
+.stats > div{flex:0 0 78%;max-width:300px;scroll-snap-align:start}
+.dash.show-detail .hdr,.dash.show-detail .stats,.dash.show-detail .pane-list{display:none !important}
+.dash:not(.show-detail) .pane-detail{display:none !important}
+.reqlist{border:none !important;background:none !important;overflow:visible !important;border-radius:0 !important}
+.reqlist-h{padding:0 0 12px !important}
+.reqlist-b{padding:0 !important;gap:8px !important}
+.reqlist .row{border:1px solid rgba(26,26,26,0.1) !important;background:#FFFFFF !important}
+.pcard{padding:20px !important;gap:24px !important}
+.vit{padding:12px !important}
+.vitv{font-size:18px !important}
+.acts{flex-direction:column;align-items:stretch;width:100%}
+.acts .btn,.acts .btn2{width:100%}
+.medbox{overflow:visible !important}
+.medt{min-width:0 !important}
+.medt thead{display:none}
+.medt,.medt tbody,.medt tr,.medt td{display:block;width:100%}
+.medt tr{padding:12px 16px;border-top:1px solid rgba(26,26,26,0.1)}
+.medt tr:first-child{border-top:none}
+.medt td{display:flex;justify-content:space-between;gap:12px;padding:3px 0 !important;font-size:16px}
+.medt td::before{content:attr(data-label);color:rgba(26,26,26,0.7);font-weight:500;font-size:14px}
+.medt td:first-child{padding-bottom:6px !important}
+.medt td:first-child::before{content:none}
+.rxacts{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:10;flex-direction:column;align-items:stretch !important;gap:8px !important;margin:0 -20px;padding:12px 20px !important;background:#FFFFFF;border-top:1px solid rgba(26,26,26,0.1)}
+.rxacts:last-child{margin-bottom:-20px;border-radius:0 0 20px 20px}
+.rxbtns{flex-wrap:nowrap}
+.rxbtns .btn,.rxbtns .btn2{height:48px;padding:0 16px}
+.rxbtns .btn{flex:1 1 auto}
+.rxbtns .btn2{flex:0 0 auto}
+.steps{flex-direction:column;align-items:flex-start !important}
+.chev{display:none}
+}
+@media (max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div class="shell" style="display: flex; flex-wrap: wrap; font-family: Inter, system-ui, -apple-system, sans-serif; color: #1A1A1A; background: #FFFFFF; font-size: 15px; line-height: 1.5">
+
+<aside class="sb" style="flex: 1 1 248px; min-width: 0">
+<a href="Main.dc.html" class="logo" aria-label="Suga.Health, go to Dashboard">
+<img class="logoimg" src="/_blob/5bdc00bac197cc9e502acefab517267e" alt="" style="display: block; width: 176px; height: auto">
+</a>
+<nav aria-label="Main" class="nav">
+<a href="Main.dc.html" class="navlink on" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span class="navlabel">Dashboard</span><span class="navshort">Home</span></a>
+<a href="Requests.dc.html" class="navlink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"></path><path d="M8 9h8M8 12h5"></path></svg><span class="navlabel">Requests</span><span class="navshort">Requests</span><span class="cnt">{{newCount}}</span></a>
+<a href="Patients.dc.html" class="navlink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"></path></svg><span class="navlabel">Patients</span><span class="navshort">Patients</span></a>
+<a href="Prescriptions.dc.html" class="navlink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg><span class="navlabel">Prescriptions</span><span class="navshort">Rx</span></a>
+<a href="Messages.dc.html" class="navlink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"></path></svg><span class="navlabel">Messages</span><span class="navshort">Messages</span><span class="cnt">4</span></a>
+</nav>
+<div class="docbox">
+<div style="position: relative; flex: 0 0 auto">
+<div style="width: 44px; height: 44px; border-radius: 999px; background: #EEE9E4; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px">AR</div>
+<span aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; border-radius: 999px; background: #CFEADD; border: 2px solid #FFFFFF"></span>
+</div>
+<div class="doctext" style="min-width: 0">
+<div style="font-weight: 600; font-size: 14px">Dr. Ananya Rao</div>
+<div style="font-size: 13px">Online · MBBS, MD</div>
+</div>
+</div>
+</aside>
+
+<main id="top" class="main dash {{detailCls}}" style="flex: 999 1 560px; min-width: 0; max-width: 1280px">
+
+<div class="mtop">
+<a href="Main.dc.html" class="mlogo" aria-label="Suga.Health, go to Dashboard">
+<img src="/_blob/5bdc00bac197cc9e502acefab517267e" alt="" style="display: block; height: 42px; width: auto">
+</a>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" class="iconbtn" aria-label="Search" aria-expanded="{{ms}}" onClick="{{toggleSearch}}" style="width: 44px; height: 44px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+</button>
+<button type="button" class="iconbtn" aria-label="Notifications, 3 unread" style="width: 44px; height: 44px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg>
+<span aria-hidden="true" style="position: absolute; top: 9px; right: 10px; width: 9px; height: 9px; border-radius: 999px; background: #FF5252; border: 2px solid #FFFFFF"></span>
+</button>
+<span class="mav"><span aria-hidden="true">AR</span><span class="sr">Dr. Ananya Rao, online</span><span aria-hidden="true" style="position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 999px; background: #CFEADD; border: 2px solid #FFFFFF"></span></span>
+</div>
+</div>
+<sc-if value="{{ms}}" hint-placeholder-val="{{ false }}">
+<div class="msearch">
+<label class="search">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+<span class="sr">Search</span>
+<input id="msearch" type="search" placeholder="Search patients or prescriptions" ref="{{focusMe}}">
+</label>
+</div>
+</sc-if>
+
+<header class="hdr" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-bottom: 32px">
+<div style="min-width: 0">
+<h1 class="ttl" style="margin: 0; font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -0.025em">Good morning, Dr. Rao</h1>
+<div class="subl" style="margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px">
+<span class="muted bt" style="font-size: 15px">Friday, 30 October · You have {{newCount}} new requests waiting</span>
+<span style="display: inline-flex; flex-wrap: wrap; gap: 8px">
+<span class="badge b-sample">Sample data</span>
+<span class="badge b-private"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Private and encrypted</span>
+</span>
+</div>
+</div>
+<div class="hdr-tools" style="display: flex; align-items: center; gap: 12px; flex: 0 1 420px; min-width: 0">
+<label class="search">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+<span class="sr">Search</span>
+<input type="search" placeholder="Search patients or prescriptions">
+</label>
+<button type="button" class="iconbtn" aria-label="Notifications, 3 unread">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg>
+<span aria-hidden="true" style="position: absolute; top: 10px; right: 11px; width: 9px; height: 9px; border-radius: 999px; background: #FF5252; border: 2px solid #FFFFFF"></span>
+</button>
+</div>
+</header>
+
+<section aria-label="Summary" class="stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 32px">
+<div class="panel" style="border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 14px; font-weight: 500">New requests</span>
+<span class="chip ch-new">Waiting</span>
+</div>
+<div style="font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">{{newCount}}</div>
+<div style="font-size: 13px">Oldest waiting 1 h 18 m</div>
+</div>
+<div class="panel" style="border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 14px; font-weight: 500">In consultation</span>
+<span class="chip ch-consult">Active</span>
+</div>
+<div style="font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">{{consultCount}}</div>
+<div style="font-size: 13px">Video or chat in progress</div>
+</div>
+<div class="panel" style="border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 14px; font-weight: 500">Prescriptions to send</span>
+<span class="chip ch-rx">Ready</span>
+</div>
+<div style="font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">{{rxCount}}</div>
+<div style="font-size: 13px">Signed drafts awaiting pharmacy</div>
+</div>
+</section>
+
+<div class="cols">
+
+<section id="requests" aria-label="Consultation requests" class="card pane-list reqlist" style="overflow: hidden">
+<div class="reqlist-h" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 22px 24px 16px">
+<div>
+<h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em">Consultation requests</h2>
+<div class="muted" style="font-size: 13px">Latest {{total}} today</div>
+</div>
+<a href="Requests.dc.html" style="font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px">View all requests</a>
+</div>
+<div class="reqlist-b" style="display: flex; flex-direction: column; gap: 6px; padding: 0 12px 12px">
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="7">
+<button type="button" class="row" onClick="{{row.pick}}" aria-pressed="{{row.selected}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 16px; border: 1.5px solid {{row.border}}; background: {{row.bg}}; cursor: pointer; color: #1A1A1A; font: inherit">
+<span class="av" aria-hidden="true">{{row.initials}}</span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px">
+<span class="bt" style="font-weight: 600; font-size: 15px; overflow-wrap: anywhere">{{row.name}}</span>
+<span class="muted" style="font-size: 13px">{{row.age}} · {{row.sex}}</span>
+</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px">
+<span class="tag {{row.tc}}">{{row.concern}}</span>
+<span class="muted" style="font-size: 12px; white-space: nowrap">{{row.time}}</span>
+</span>
+</span>
+<span class="chip {{row.chipClass}}">{{row.statusText}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<div class="pane-detail" style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+
+<button type="button" class="backbtn ph" onClick="{{back}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+All requests</button>
+
+<section id="patient" aria-label="Patient details" class="card pcard" style="padding: 28px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<div style="display: flex; align-items: center; gap: 16px; flex: 1 1 260px; min-width: 0">
+<div aria-hidden="true" style="flex: 0 0 auto; width: 60px; height: 60px; border-radius: 999px; background: #EEE9E4; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 20px">{{p.initials}}</div>
+<div style="min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere">{{p.name}}</h2>
+<span class="chip {{p.chipClass}}">{{p.statusText}}</span>
+</div>
+<div class="muted" style="font-size: 14px; margin-top: 4px">{{p.age}} yrs · {{p.sex}} · {{p.city}} · {{p.pid}}</div>
+</div>
+</div>
+<div class="acts">
+<button type="button" class="btn">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3"></path></svg>
+Start video consult</button>
+<a href="Messages.dc.html" class="btn2">Message patient</a>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div class="panel vit" style="padding: 16px 18px; min-width: 0">
+<div style="font-size: 13px">Height</div>
+<div class="vitv" style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin-top: 2px; white-space: nowrap">{{p.height}}</div>
+</div>
+<div class="panel vit" style="padding: 16px 18px; min-width: 0">
+<div style="font-size: 13px">Weight</div>
+<div class="vitv" style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin-top: 2px; white-space: nowrap">{{p.weight}}</div>
+</div>
+<div class="panel vit" style="padding: 16px 18px; min-width: 0">
+<div style="font-size: 13px">BMI</div>
+<div class="vitv" style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin-top: 2px; white-space: nowrap">{{p.bmi}}</div>
+</div>
+</div>
+
+<div class="two">
+<div style="min-width: 0">
+<h3 style="margin: 0 0 12px; font-size: 16px; font-weight: 600">Health answers</h3>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{p.answers}}" as="qa" hint-placeholder-count="4">
+<div style="padding: 12px 0; border-top: 1px solid rgba(26,26,26,0.1)">
+<div class="muted" style="font-size: 13px">{{qa.q}}</div>
+<div class="bt" style="font-size: 15px; margin-top: 2px">{{qa.a}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div>
+<h3 style="margin: 0 0 12px; font-size: 16px; font-weight: 600">Allergies</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{p.allergyChips}}" as="al" hint-placeholder-count="1">
+<span class="chip {{al.k}}" style="font-weight: 500; font-size: 13px; padding: 3px 12px">{{al.t}}</span>
+</sc-for>
+</div>
+</div>
+<div>
+<h3 style="margin: 0 0 12px; font-size: 16px; font-weight: 600">Current medicines</h3>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{p.meds}}" as="m" hint-placeholder-count="1">
+<div class="panel" style="border-radius: 14px; padding: 12px 14px">
+<div class="bt" style="font-size: 15px; font-weight: 500">{{m.n}}</div>
+<div style="font-size: 13px">{{m.d}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+
+<div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 12px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 600">Uploaded photos</h3>
+<span class="muted" style="font-size: 13px">{{p.photoNote}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{p.photos}}" as="ph" hint-placeholder-count="3">
+<div style="aspect-ratio: 4 / 5; border-radius: 16px; background: rgba(238,233,228,0.55); border: 1px solid rgba(26,26,26,0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; text-align: center; min-width: 0">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg>
+<span style="font-size: 13px; font-weight: 600">{{ph}}</span>
+<span style="font-size: 11px">Sample photo</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="prescription" aria-label="Prescription" class="card pcard" style="padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em">Prescription</h2>
+<span class="muted" style="font-size: 13px">{{p.rxId}} · for {{p.name}}</span>
+</div>
+
+<div>
+<div style="font-size: 13px; font-weight: 600; margin-bottom: 8px">Diagnosis</div>
+<div class="field bt">{{p.diagnosis}}</div>
+</div>
+
+<div>
+<div style="font-size: 13px; font-weight: 600; margin-bottom: 8px">Medicines</div>
+<div class="medbox" style="overflow-x: auto; border: 1px solid rgba(26,26,26,0.1); border-radius: 14px">
+<table class="medt" style="width: 100%; min-width: 600px; border-collapse: collapse; font-size: 14px; color: #1A1A1A">
+<thead>
+<tr style="background: #F3F5F6; text-align: left">
+<th scope="col" style="padding: 12px 16px; font-size: 12px; font-weight: 600">Medicine</th>
+<th scope="col" style="padding: 12px; font-size: 12px; font-weight: 600">Dose</th>
+<th scope="col" style="padding: 12px; font-size: 12px; font-weight: 600">Frequency</th>
+<th scope="col" style="padding: 12px; font-size: 12px; font-weight: 600">Duration</th>
+<th scope="col" style="padding: 12px 16px 12px 12px; font-size: 12px; font-weight: 600">Quantity</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{p.rx}}" as="r" hint-placeholder-count="1">
+<tr style="border-top: 1px solid rgba(26,26,26,0.1)">
+<td data-label="Medicine" style="padding: 14px 16px; font-weight: 600">{{r.n}}</td>
+<td data-label="Dose" style="padding: 14px 12px">{{r.dose}}</td>
+<td data-label="Frequency" style="padding: 14px 12px">{{r.freq}}</td>
+<td data-label="Duration" style="padding: 14px 12px">{{r.dur}}</td>
+<td data-label="Quantity" style="padding: 14px 16px 14px 12px">{{r.qty}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+
+<div>
+<div style="font-size: 13px; font-weight: 600; margin-bottom: 8px">Notes for the pharmacist</div>
+<div class="field bt" style="min-height: 84px">{{p.notes}}</div>
+</div>
+
+<div class="rxacts" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding-top: 4px">
+<span class="muted" style="font-size: 13px">{{p.draftLine}}</span>
+<div class="rxbtns">
+<button type="button" class="btn2" onClick="{{saveDraft}}" disabled="{{p.sent}}" style="opacity: {{p.lineOpacity}}">Save draft</button>
+<button type="button" class="btn" onClick="{{send}}" disabled="{{p.sent}}" style="background: {{p.sendBg}}; border-color: {{p.sendBg}}; color: {{p.sendFg}}">{{p.sendLabel}}</button>
+</div>
+</div>
+
+<sc-if value="{{p.sent}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1.5px solid rgba(26,26,26,0.1); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px">
+<span style="font-weight: 600">Order status</span>
+<span class="muted">{{p.sentAt}}</span>
+</div>
+<ol aria-label="Order progress" class="steps" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: {{s.fg}}; white-space: nowrap">
+<span aria-hidden="true" style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: {{s.dotBg}}; border: 1.5px solid {{s.dotBorder}}; color: #FFFFFF">
+<sc-if value="{{s.done}}" hint-placeholder-val="{{ true }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+</span>
+{{s.label}}<span class="sr">{{s.srState}}</span>
+</span>
+<sc-if value="{{s.notLast}}" hint-placeholder-val="{{ true }}">
+<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</sc-if>
+</li>
+</sc-for>
+</ol>
+</div>
+</sc-if>
+</section>
+
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1840}}'>
+var PATIENTS = [
+  { id: 'p1', name: 'Priya Raman', initials: 'PR', age: 34, sex: 'Female', city: 'Chennai', pid: 'SG-10482', concern: 'Weight loss', time: '9:12 AM', status: 'new', rxId: 'RX-2051',
+    height: '162 cm', weight: '84 kg', bmi: '32.0',
+    answers: [
+      { q: 'Main goal', a: 'Lose 12 to 15 kg over the next 6 months' },
+      { q: 'How long have you tried', a: 'About 3 years of diet and gym, weight keeps returning' },
+      { q: 'Medical conditions', a: 'Pre-diabetes (HbA1c 6.1%), no thyroid issues' },
+      { q: 'Pregnant or planning pregnancy', a: 'No' }
+    ],
+    allergies: ['Penicillin'],
+    meds: [{ n: 'Metformin 500 mg', d: 'Once daily with dinner · from GP' }],
+    photos: ['Front', 'Side', 'Lab report'], photoNote: '3 files · uploaded today',
+    diagnosis: 'Obesity, BMI 32.0, with pre-diabetes',
+    rx: [{ n: 'Semaglutide pen', dose: '0.25 mg', freq: 'Once weekly', dur: '4 weeks', qty: '1 pen' }],
+    notes: 'Starter dose. Please include pen needles and the cold-chain pack. Patient prefers evening delivery.' },
+  { id: 'p2', name: 'Arjun Mehta', initials: 'AM', age: 29, sex: 'Male', city: 'Pune', pid: 'SG-10479', concern: 'Hair growth', time: '9:04 AM', status: 'new', rxId: 'RX-2050',
+    height: '178 cm', weight: '74 kg', bmi: '23.4',
+    answers: [
+      { q: 'Main goal', a: 'Stop thinning at the crown and temples' },
+      { q: 'When did you notice it', a: 'About 2 years ago, faster in the last 6 months' },
+      { q: 'Family history', a: 'Father and uncle had hair loss' },
+      { q: 'Previous treatments', a: 'Biotin supplements, no result' }
+    ],
+    allergies: ['None reported'],
+    meds: [{ n: 'No current medicines', d: 'Patient confirmed' }],
+    photos: ['Crown', 'Hairline', 'Left side'], photoNote: '3 files · uploaded today',
+    diagnosis: 'Androgenetic alopecia, Norwood stage 3 vertex',
+    rx: [
+      { n: 'Finasteride', dose: '1 mg', freq: 'Once daily', dur: '90 days', qty: '90 tablets' },
+      { n: 'Minoxidil 5% solution', dose: '1 ml', freq: 'Twice daily', dur: '90 days', qty: '3 bottles' }
+    ],
+    notes: 'Include the dropper applicator and the usage leaflet.' },
+  { id: 'p3', name: 'Rahul Verma', initials: 'RV', age: 41, sex: 'Male', city: 'Delhi', pid: 'SG-10475', concern: 'Sexual health', time: '8:47 AM', status: 'consult', rxId: 'RX-2049',
+    height: '172 cm', weight: '81 kg', bmi: '27.4',
+    answers: [
+      { q: 'Main concern', a: 'Difficulty keeping an erection, most of the time' },
+      { q: 'How long', a: 'Around 8 months' },
+      { q: 'Heart or blood pressure', a: 'Blood pressure, controlled on medicine' },
+      { q: 'Uses nitrates or chest-pain medicine', a: 'No' }
+    ],
+    allergies: ['None reported'],
+    meds: [{ n: 'Amlodipine 5 mg', d: 'Once daily · for blood pressure' }],
+    photos: ['BP reading', 'Prescription'], photoNote: '2 files · uploaded today',
+    diagnosis: 'Erectile dysfunction, on stable antihypertensive',
+    rx: [{ n: 'Tadalafil', dose: '5 mg', freq: 'Once daily', dur: '30 days', qty: '30 tablets' }],
+    notes: 'Patient on amlodipine. Please counsel on dizziness when standing up.' },
+  { id: 'p4', name: 'Meera Iyer', initials: 'MI', age: 38, sex: 'Female', city: 'Bengaluru', pid: 'SG-10471', concern: 'Hair growth', time: '8:30 AM', status: 'rx', rxId: 'RX-2048',
+    height: '158 cm', weight: '56 kg', bmi: '22.4',
+    answers: [
+      { q: 'Main goal', a: 'Thicker hair along the parting' },
+      { q: 'When did you notice it', a: 'About a year ago' },
+      { q: 'Medical conditions', a: 'Hypothyroidism, stable' },
+      { q: 'Pregnant or breastfeeding', a: 'No' }
+    ],
+    allergies: ['Sulfa drugs'],
+    meds: [{ n: 'Levothyroxine 50 mcg', d: 'Once daily, morning' }],
+    photos: ['Parting', 'Top view', 'Thyroid report'], photoNote: '3 files · uploaded yesterday',
+    diagnosis: 'Female pattern hair loss, Ludwig grade 1',
+    rx: [{ n: 'Minoxidil 2% solution', dose: '1 ml', freq: 'Twice daily', dur: '120 days', qty: '2 bottles' }],
+    notes: 'Sulfa allergy on file. No substitutions without checking with me.' },
+  { id: 'p5', name: 'Karan Shah', initials: 'KS', age: 45, sex: 'Male', city: 'Ahmedabad', pid: 'SG-10466', concern: 'Weight loss', time: '8:15 AM', status: 'rx', rxId: 'RX-2047',
+    height: '175 cm', weight: '102 kg', bmi: '33.3',
+    answers: [
+      { q: 'Main goal', a: 'Lose 20 kg and bring blood pressure down' },
+      { q: 'How long have you tried', a: '5 years, several diets' },
+      { q: 'Medical conditions', a: 'High blood pressure' },
+      { q: 'History of pancreatitis', a: 'No' }
+    ],
+    allergies: ['None reported'],
+    meds: [{ n: 'Telmisartan 40 mg', d: 'Once daily · for blood pressure' }],
+    photos: ['Front', 'Side'], photoNote: '2 files · uploaded yesterday',
+    diagnosis: 'Obesity, BMI 33.3, with hypertension',
+    rx: [{ n: 'Tirzepatide pen', dose: '2.5 mg', freq: 'Once weekly', dur: '4 weeks', qty: '1 pen' }],
+    notes: 'Starter dose. Cold-chain delivery. Remind patient about the follow-up at week 4.' },
+  { id: 'p6', name: 'Vikram Nair', initials: 'VN', age: 33, sex: 'Male', city: 'Kochi', pid: 'SG-10462', concern: 'Sexual health', time: '7:58 AM', status: 'new', rxId: 'RX-2046',
+    height: '180 cm', weight: '78 kg', bmi: '24.1',
+    answers: [
+      { q: 'Main concern', a: 'Occasional difficulty with erections' },
+      { q: 'How long', a: 'About 4 months' },
+      { q: 'Heart or blood pressure', a: 'No issues' },
+      { q: 'Uses nitrates or chest-pain medicine', a: 'No' }
+    ],
+    allergies: ['Ibuprofen'],
+    meds: [{ n: 'No current medicines', d: 'Patient confirmed' }],
+    photos: ['ID check'], photoNote: '1 file · uploaded today',
+    diagnosis: 'Erectile dysfunction, situational',
+    rx: [{ n: 'Sildenafil', dose: '50 mg', freq: 'As needed, max once a day', dur: '30 days', qty: '8 tablets' }],
+    notes: 'Discreet packaging requested.' },
+  { id: 'p7', name: 'Sneha Kapoor', initials: 'SK', age: 27, sex: 'Female', city: 'Mumbai', pid: 'SG-10450', concern: 'Weight loss', time: 'Yesterday', status: 'rx', rxId: 'RX-2039',
+    height: '165 cm', weight: '79 kg', bmi: '29.0',
+    answers: [
+      { q: 'Main goal', a: 'Lose 8 to 10 kg' },
+      { q: 'How long have you tried', a: '2 years' },
+      { q: 'Medical conditions', a: 'PCOS' },
+      { q: 'Pregnant or planning pregnancy', a: 'No' }
+    ],
+    allergies: ['None reported'],
+    meds: [{ n: 'Multivitamin', d: 'Once daily' }],
+    photos: ['Front', 'Side'], photoNote: '2 files · uploaded yesterday',
+    diagnosis: 'Overweight, BMI 29.0, with PCOS',
+    rx: [{ n: 'Orlistat', dose: '120 mg', freq: 'Three times daily with meals', dur: '30 days', qty: '90 capsules' }],
+    notes: 'Add the diet guide leaflet to the package.' }
+];
+var CHIPS = {
+  'new': { t: 'New', k: 'ch-new' },
+  consult: { t: 'In consultation', k: 'ch-consult' },
+  rx: { t: 'Rx to send', k: 'ch-rx' },
+  sent: { t: 'Sent', k: 'ch-done' }
+};
+var EXTRA_NEW = 5;
+var EXTRA_CONSULT = 1;
+var STEPS = ['Sent to pharmacy', 'Pharmacist reviewed', 'Patient paid', 'Dispatched'];
+
+function isPhone() {
+  return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'p1', stages: { p7: 3 }, sentAt: { p7: 'Sent yesterday, 6:40 PM' }, drafts: {}, detail: false, ms: false };
+    this.scrollTo = null;
+    this.listY = 0;
+  }
+  componentDidUpdate() {
+    if (this.scrollTo !== null && typeof window !== 'undefined') {
+      window.scrollTo(0, this.scrollTo);
+      this.scrollTo = null;
+    }
+  }
+  now() {
+    var d = new Date();
+    var h = d.getHours(), m = d.getMinutes();
+    var ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if (h === 0) h = 12;
+    return h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+  }
+  statusOf(pt) {
+    var st = this.state.stages[pt.id] || 0;
+    return st > 0 ? 'sent' : pt.status;
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var counts = { 'new': 0, consult: 0, rx: 0, sent: 0 };
+    var rows = PATIENTS.map(function (pt) {
+      var key = self.statusOf(pt);
+      counts[key] += 1;
+      var c = CHIPS[key];
+      var selected = pt.id === s.sel;
+      return {
+        name: pt.name, initials: pt.initials, age: pt.age, sex: pt.sex, concern: pt.concern, time: pt.time,
+        statusText: c.t, chipClass: c.k, selected: selected,
+        tc: pt.concern === 'Hair growth' ? 't-hg' : (pt.concern === 'Sexual health' ? 't-sh' : 't-wl'),
+        border: selected ? '#1A1A1A' : 'transparent',
+        bg: selected ? 'rgba(248,255,161,0.6)' : '#FFFFFF',
+        pick: function () {
+          if (isPhone()) { self.listY = window.scrollY; self.scrollTo = 0; }
+          self.setState({ sel: pt.id, detail: true });
+        }
+      };
+    });
+    var pt = PATIENTS.filter(function (x) { return x.id === s.sel; })[0] || PATIENTS[0];
+    var c = CHIPS[this.statusOf(pt)];
+    var stage = s.stages[pt.id] || 0;
+    var sent = stage > 0;
+    var draft = s.drafts[pt.id];
+    var p = Object.assign({}, pt, {
+      statusText: c.t, chipClass: c.k,
+      sent: sent,
+      sentAt: s.sentAt[pt.id] || '',
+      sendLabel: sent ? 'Sent to pharmacy' : 'Send to pharmacy',
+      sendBg: sent ? '#CFEADD' : '#1A1A1A',
+      sendFg: sent ? '#1A1A1A' : '#FFFFFF',
+      allergyChips: pt.allergies.map(function (a) { return { t: a, k: a === 'None reported' ? 'ch-none' : 'ch-alert' }; }),
+      lineOpacity: sent ? '0.5' : '1',
+      draftLine: sent ? 'Prescription locked after sending' : (draft ? 'Draft saved at ' + draft : 'Not saved yet')
+    });
+    var steps = STEPS.map(function (label, i) {
+      var done = i < stage;
+      return {
+        label: label, done: done, notLast: i < STEPS.length - 1,
+        fg: done ? '#1A1A1A' : 'rgba(26,26,26,0.7)',
+        dotBg: done ? '#1A1A1A' : '#FFFFFF',
+        dotBorder: done ? '#1A1A1A' : 'rgba(26,26,26,0.45)',
+        srState: done ? ' (done)' : ' (pending)'
+      };
+    });
+    return {
+      rows: rows, p: p, steps: steps, total: PATIENTS.length,
+      newCount: counts['new'] + EXTRA_NEW, consultCount: counts.consult + EXTRA_CONSULT, rxCount: counts.rx,
+      detailCls: s.detail ? 'show-detail' : '',
+      ms: s.ms,
+      toggleSearch: function () { self.setState({ ms: !s.ms }); },
+      focusMe: function (el) { if (el && document.activeElement !== el) el.focus(); },
+      back: function () { self.scrollTo = self.listY; self.setState({ detail: false }); },
+      saveDraft: function () {
+        var d = Object.assign({}, s.drafts); d[pt.id] = self.now();
+        self.setState({ drafts: d });
+      },
+      send: function () {
+        if (sent) return;
+        var st = Object.assign({}, s.stages); st[pt.id] = 1;
+        var at = Object.assign({}, s.sentAt); at[pt.id] = 'Sent today, ' + self.now();
+        self.setState({ stages: st, sentAt: at });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

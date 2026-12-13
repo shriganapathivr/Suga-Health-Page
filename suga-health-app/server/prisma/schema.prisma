@@ -1,0 +1,299 @@
+// suga.health — one database shared by the Patient, Care Coordinator, Doctor and Pharmacy portals.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------- Accounts
+
+enum StaffRole {
+  DOCTOR
+  PHARMACIST
+  COORDINATOR
+}
+
+// Doctors, pharmacists and care coordinators sign in with email + password.
+model Staff {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  role         StaffRole
+  name         String
+  credentials  String    @default("")
+  regNo        String    @default("")
+  // Coordinator profile fields (staff ID, shift, bio ...) shown on the coordinator Profile tab.
+  profile      Json      @default("{}")
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  prescriptions Prescription[]
+}
+
+// Patients sign in on the User page with their mobile number and a one-time code.
+model Patient {
+  id        String   @id @default(cuid())
+  phone     String   @unique // 10 digits, no +91
+  name      String   @default("")
+  email     String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  consultations Consultation[]
+  messages      Message[]
+}
+
+model OtpCode {
+  id        String    @id @default(cuid())
+  phone     String
+  codeHash  String
+  attempts  Int       @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([phone])
+}
+
+// ---------------------------------------------------------------- Patient -> Coordinator
+
+// A consultation the patient submitted from the User page (questionnaire answers kept as sent).
+model Consultation {
+  id        String   @id // "C-8304"
+  patientId String
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  area      String // "Weight Loss" | "Hair Growth" | "Sexual Health"
+  medicine  String   @default("")
+  answers   Json
+  createdAt DateTime @default(now())
+
+  carePatient CarePatient?
+
+  @@index([patientId])
+}
+
+// A row in the care coordinator's roster.
+model CarePatient {
+  id                    String        @id @default(cuid())
+  consultationId        String?       @unique
+  rxId                  String        @unique // prescription number the doctor sees, e.g. RX-18304
+  consultation          Consultation? @relation(fields: [consultationId], references: [id], onDelete: SetNull)
+  name                  String
+  phone                 String        @default("") // "+91 98765 43210" or ""
+  cond                  String        @default("Weight Loss") // coordinator track
+  note                  String        @default("")
+  contacted             Boolean       @default(false)
+  archived              Boolean       @default(false)
+  isSample              Boolean       @default(false)
+  intakeStatus          String        @default("pending_review") // pending_review | info_requested | ready_for_doctor
+  intakeNote            String        @default("")
+  infoNoteSent          String        @default("") // last "more info" note already sent to the patient
+  identityVerified      Boolean       @default(false)
+  consentRecorded       Boolean       @default(false)
+  questionnaireComplete Boolean       @default(false)
+  orderId               String        @default("")
+  orderStatus           String        @default("awaiting_prescription")
+  deliveredDate         String        @default("") // YYYY-MM-DD (IST)
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  timeline      TimelineEntry[]
+  bookings      Booking[]
+  escalations   Escalation[]
+  reminders     Reminder[]
+  tasks         Task[]
+  prescriptions Prescription[]
+}
+
+model TimelineEntry {
+  id            String      @id @default(cuid())
+  carePatientId String
+  carePatient   CarePatient @relation(fields: [carePatientId], references: [id], onDelete: Cascade)
+  eventType     String
+  summary       String
+  actor         String      @default("Coordinator")
+  ts            DateTime    @default(now())
+
+  @@index([carePatientId, ts])
+}
+
+// Doctor appointment booked by the coordinator (IST slots).
+model Booking {
+  id            String      @id @default(cuid())
+  carePatientId String
+  carePatient   CarePatient @relation(fields: [carePatientId], references: [id], onDelete: Cascade)
+  doctorId      String
+  doctorName    String
+  date          String // YYYY-MM-DD
+  slotIST       String // "10:30 AM IST"
+  status        String      @default("booked") // booked | rescheduled | cancelled
+  notes         String      @default("")
+  cancelReason  String      @default("")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model Escalation {
+  id             String      @id @default(cuid())
+  carePatientId  String
+  carePatient    CarePatient @relation(fields: [carePatientId], references: [id], onDelete: Cascade)
+  urgency        String      @default("normal") // normal | high | urgent
+  reason         String
+  status         String      @default("open") // open | acknowledged | closed
+  source         String      @default("coordinator")
+  createdAt      DateTime    @default(now())
+  acknowledgedAt DateTime?
+  closedAt       DateTime?
+}
+
+model Reminder {
+  id            String      @id @default(cuid())
+  carePatientId String
+  carePatient   CarePatient @relation(fields: [carePatientId], references: [id], onDelete: Cascade)
+  orderId       String
+  dayOffset     Int
+  deliveredDate String
+  dueDate       String
+  status        String      @default("pending") // pending | done
+  createdAt     DateTime    @default(now())
+
+  @@unique([carePatientId, orderId, dayOffset])
+}
+
+model Task {
+  id            String       @id @default(cuid())
+  title         String
+  due           String
+  done          Boolean      @default(false)
+  carePatientId String?
+  carePatient   CarePatient? @relation(fields: [carePatientId], references: [id], onDelete: SetNull)
+  createdAt     DateTime     @default(now())
+}
+
+model Template {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  createdAt DateTime @default(now())
+}
+
+// ---------------------------------------------------------------- Doctor -> Pharmacy
+
+model Prescription {
+  id              String       @id // "RX-18304"
+  carePatientId   String?
+  carePatient     CarePatient? @relation(fields: [carePatientId], references: [id], onDelete: SetNull)
+  consultationId  String       @default("")
+  doctorId        String?
+  doctor          Staff?       @relation(fields: [doctorId], references: [id])
+  status          String       @default("draft") // draft | sent
+  diagnosis       String       @default("")
+  notes           String       @default("")
+  meds            Json         @default("[]") // [{ n, d, medId, ... }] as the doctor wrote them
+  patient         Json         @default("{}") // { n, i, age, sex, pid } snapshot for the Prescriptions page
+  requiresPayment Boolean      @default(false)
+  paid            Boolean      @default(false)
+  paidAt          DateTime?
+  sentAt          DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  order Order?
+}
+
+model Product {
+  id            String   @id // "MED-TRZ-01"
+  sort          Int      @default(0)
+  name          String
+  genericName   String
+  brandExamples String[]
+  primaryBrand  String
+  category      String
+  form          String
+  strength      String
+  currentStock  Int      @default(0)
+  listed        Boolean  @default(true) // false after "clear inventory"
+  unit          String
+  minThreshold  Int      @default(10)
+  batchNumber   String
+  expiryDate    String
+  shelfLocation String
+  isColdChain   Boolean  @default(false)
+  price         Int
+  image         String
+  description   String
+}
+
+// Pharmacy order. Nested parts keep the exact shape the pharmacy screens already use.
+model Order {
+  id               String        @id // "ORD-1001"
+  rxId             String
+  prescriptionId   String?       @unique
+  prescription     Prescription? @relation(fields: [prescriptionId], references: [id], onDelete: SetNull)
+  consultationRef  String        @default("") // "CON-7001"
+  orderDate        String
+  status           String        @default("new") // new | stock_checking | ready_for_shipping | in_transit | out_for_delivery | delivered | cancelled
+  priority         String        @default("normal")
+  patient          Json
+  doctor           Json
+  items            Json
+  packagingNotes   String        @default("")
+  deliveryNotes    String        @default("")
+  totalAmount      Int           @default(0)
+  pharmacistReview Json
+  shipping         Json
+  clearedAt        DateTime? // removed from the pharmacy screens by "Clear Queue" (history stays for the patient)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  text      String
+  type      String   @default("info")
+  createdAt DateTime @default(now())
+}
+
+// ---------------------------------------------------------------- Messages
+
+enum Sender {
+  PATIENT
+  DOCTOR
+  CARE_TEAM
+}
+
+// One thread per patient account, shared by the patient's dashboard and the doctor's Messages page.
+model Message {
+  id           String   @id @default(cuid())
+  patientId    String
+  patient      Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  sender       Sender
+  senderName   String
+  text         String   @default("")
+  file         Json? // { name, size, type, data } — data is a data: URL up to 1.5 MB
+  link         String   @default("")
+  readByDoctor Boolean  @default(false)
+  readByPatient Boolean @default(false)
+  createdAt    DateTime @default(now())
+
+  @@index([patientId, createdAt])
+}
+
+// ---------------------------------------------------------------- Misc
+
+// Running numbers for human-readable IDs (ORD-1001, C-8304 ...).
+model Counter {
+  key   String @id
+  value Int
+}
+
+// Small settings blobs (e.g. coordinator reminder days).
+model Setting {
+  key   String @id
+  value Json
+}

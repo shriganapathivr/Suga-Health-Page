@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=440, user-scalable=yes">
+  <script>
+    /* phones in portrait show the same layout as the PC site, scaled to fit; tablets, landscape and desktops stay fully responsive */
+    (function () {
+      var m = document.querySelector('meta[name="viewport"]');
+      function fit() {
+        var phone = Math.min(screen.width, screen.height) < 700 && window.matchMedia('(orientation: portrait)').matches;
+        m.setAttribute('content', phone ? 'width=440, user-scalable=yes' : 'width=device-width, initial-scale=1.0');
+      }
+      fit();
+      window.addEventListener('orientationchange', fit);
+      window.addEventListener('resize', fit);
+    })();
+  </script>
+  <title>Medical Weight Loss — Driven by Biology | Suga.health</title>
+  <meta name="description" content="Medical weight loss with GLP-1 treatments, prescribed after a confidential online consultation with a licensed clinician.">
+  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="hair-growth.css?v=4">
+  <link rel="stylesheet" href="glass-buttons.css?v=2">
+  <link rel="stylesheet" href="mobile.css?v=17">
+  <link rel="stylesheet" href="pc-layout.css?v=37">
+  <style>
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .hg-form-more { display: block; text-align: center; margin-top: 14px; font-size: 14px; font-weight: 600; color: #0a0a0a; text-decoration: underline; text-underline-offset: 3px; }
+    @media (min-width: 901px) { .hg-forms-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .hg-form { padding-left: 26px; padding-right: 26px; } .hg-form p { font-size: 16px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-brand" id="logo-brand" aria-label="Suga.health Home">
+        <img src="assets/suga_logo.webp?v=3" alt="Suga.health Live Naturally" class="logo-img">
+      </a>
+
+      <!-- Desktop Navigation with hover dropdowns -->
+      <nav class="nav-desktop" aria-label="Main Navigation">
+        <a href="index.html#about-us" class="nav-link">About Us</a>
+        <a href="weight-loss.html" class="nav-link">Medical weight loss</a>
+        <a href="hair-growth.html" class="nav-link">Hair growth</a>
+        <a href="sexual-health.html" class="nav-link">Sexual Health</a>
+      </nav>
+
+      <!-- Action Area -->
+      <div class="header-actions">
+        <button class="header-user-btn" onclick="openLoginModal()" aria-label="Login">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span style="font-size:14px;font-weight:600;">Login</span>
+        </button>
+
+        <button class="button-dark" id="btn-header-get-started" onclick="openConsultModal()">
+          <span>Get started</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <button class="mobile-menu-toggle" id="btn-mobile-menu" aria-label="Toggle navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a class="md-item" href="dashboard.html#profile" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="dashboard.html#settings" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="dashboard.html#cart" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span>Cart</span><em class="md-badge" data-cart-badge hidden>0</em><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="dashboard.html#messages" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Chat</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="weight-loss.html" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 9.5a5 5 0 0 1 7 0"/><path d="M12 10.5l1.5-1.2"/></svg><span>Medical weight loss</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="hair-growth.html" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20c0-6 1-11 3-15"/><path d="M12 20c0-6 0-11 0-15"/><path d="M17 20c0-6-1-11-3-15"/></svg><span>Hair growth</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="sexual-health.html" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span>Sexual Health</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="md-item" href="index.html#about-us" onclick="closeMobileMenu()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>About us</span><svg class="md-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <button type="button" class="md-auth" data-auth onclick="closeMobileMenu(); mobileAuthAction()">Log in</button>
+    </div>
+  </header>
+
+  <main class="hg-page">
+
+    <!-- ==========================================================================
+         Hero
+         ========================================================================== -->
+    <section class="hg-hero">
+      <div class="hg-hero-inner">
+        <div class="hg-hero-text">
+          <h1 class="hg-hero-title">Medical Weight Loss. Driven by Biology.</h1>
+          <p class="hg-hero-sub">FDA-approved GLP-1 treatments prescribed by licensed US clinicians to quiet biological cravings and restore metabolic balance.</p>
+        </div>
+        <div class="hg-hero-visual">
+          <img src="assets/weight_loss_south_indian.webp" alt="Medical weight loss" loading="eager">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Metabolic truth
+         ========================================================================== -->
+    <section class="hg-biology">
+      <div class="hg-biology-inner">
+        <div class="hg-biology-left">
+          <span class="hg-eyebrow">Metabolic Truth</span>
+          <h2 class="hg-h2">Why this works when traditional diets failed.</h2>
+          <p class="hg-lead">Chronic weight struggle is not a personal failure of willpower. It is controlled by evolutionary hormones, ghrelin spikes, and metabolic resistance.</p>
+          <div class="hg-fact">
+            <strong>Clinical Evidence:</strong>
+            <p>In NEJM clinical trials, patients taking GLP-1 therapies lost an average of 15% to 20% of baseline body weight over 68 weeks alongside lifestyle changes.</p>
+          </div>
+        </div>
+
+        <div class="hg-biology-right" id="hgMechanisms">
+          <article class="hg-mech is-active" tabindex="0">
+            <div class="hg-mech-top"><span class="hg-pill">FDA-Regulated Protocol</span><span class="hg-num">01</span></div>
+            <h3>GLP-1 Receptor Agonists</h3>
+            <p>Semaglutide and Tirzepatide mimic the body's natural satiety hormone, delaying gastric emptying and quieting perpetual 'food noise' in the brain.</p>
+          </article>
+          <article class="hg-mech" tabindex="0">
+            <div class="hg-mech-top"><span class="hg-pill">Patient Safety First</span><span class="hg-num">02</span></div>
+            <h3>Comprehensive Clinical Screening</h3>
+            <p>Every patient undergoes a full online review by a US-licensed doctor to evaluate BMI, thyroid history, and contraindications before any script is issued.</p>
+          </article>
+          <article class="hg-mech" tabindex="0">
+            <div class="hg-mech-top"><span class="hg-pill">Lasting Results</span><span class="hg-num">03</span></div>
+            <h3>Metabolic Stabilization &amp; Tapering</h3>
+            <p>We focus on long-term health preservation, preserving lean muscle mass and assisting in sustainable lifestyle routines for permanent results.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Available formulations
+         ========================================================================== -->
+    <section class="hg-forms">
+      <div class="hg-forms-inner">
+        <span class="hg-eyebrow hg-center">Available Formulations</span>
+        <h2 class="hg-h2 hg-center">Evidence-based treatments<br>prescribed for you.</h2>
+
+        <div class="hg-forms-grid" id="hgForms">
+          <article class="hg-form is-active" tabindex="0">
+            <span class="hg-form-pill">GLP-1 Mono-Agonist</span>
+            <h3>Semaglutide</h3>
+            <p>The gold-standard GLP-1 receptor agonist that slows digestion and communicates fullness directly with the hypothalamus.</p>
+            <ul>
+              <li>Average 15% body weight reduction in trials</li>
+              <li>Convenient once-weekly self-injection pen</li>
+              <li>Slow monthly dose escalation to minimize nausea</li>
+            </ul>
+            <a class="hg-form-more" href="semaglutide.html">Learn more about semaglutide</a>
+          </article>
+          <article class="hg-form" tabindex="0">
+            <span class="hg-form-pill hg-form-pill-dark">Dual GIP / GLP-1 Agonist</span>
+            <h3>Tirzepatide</h3>
+            <p>Next-generation dual incretin mimetic activating both GIP and GLP-1 pathways for enhanced glycemic and adiposity control.</p>
+            <ul>
+              <li>Up to 20.9% average body weight loss in SURMOUNT trials</li>
+              <li>Dual receptor targeting for maximum metabolic impact</li>
+              <li>Doctor-monitored dosage titration schedule</li>
+            </ul>
+            <a class="hg-form-more" href="tirzepatide.html">Learn more about tirzepatide</a>
+          </article>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Interactive protocol comparison
+         ========================================================================== -->
+    <section class="hg-compare hg-compare-wl">
+      <div class="hg-compare-inner">
+        <span class="hg-eyebrow hg-center">Comparative Pharmacology</span>
+        <h2 class="hg-h2 hg-center">Interactive Protocol Comparison</h2>
+        <p class="hg-sub hg-center">Explore side-by-side clinical mechanisms, trial weight loss outcomes, and expected biological trajectories.</p>
+
+        <div class="hg-compare-grid" id="hgCompare">
+          <div class="hg-panel" tabindex="0">
+            <span class="hg-panel-label">Semaglutide</span>
+            <h3>Single GLP-1 pathway</h3>
+            <p>Established weekly protocol focused on appetite regulation, satiety and glycemic control.</p>
+          </div>
+          <div class="hg-panel is-active" tabindex="0">
+            <span class="hg-panel-label">Tirzepatide</span>
+            <h3>Dual GIP + GLP-1 pathway</h3>
+            <p>Dual incretin signaling with higher average trial weight-loss outcomes in eligible patients.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Closing call to action
+         ========================================================================== -->
+    <section class="hg-cta">
+      <div class="hg-cta-inner">
+        <h2 class="hg-cta-title">One confidential consultation. An honest plan.</h2>
+        <p class="hg-cta-sub">Complete your online intake in under 5 minutes. A board-certified physician will review your history and recommend the right course of treatment.</p>
+        <button class="hg-cta-btn" type="button" onclick="openConsultModal()">
+          Start consultation
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Footer
+       ========================================================================== -->
+  <footer class="sf">
+    <div class="sf-inner">
+      <div class="sf-top">
+        <div class="sf-brand">
+          <p>Confidential, doctor-guided treatments for medical weight loss, hair restoration, and sexual health. Real treatments delivered with care and complete privacy.</p>
+        </div>
+
+        <div class="sf-col">
+          <h5>Clinical Treatments</h5>
+          <ul>
+            <li><a href="weight-loss.html">Medical Weight Loss (GLP-1)</a></li>
+            <li><a href="hair-growth.html">Hair Regrowth &amp; Density</a></li>
+            <li><a href="sexual-health.html">Sexual Health</a></li>
+            <li><a href="javascript:void(0)" onclick="openConsultModal()">Start Online Consultation</a></li>
+          </ul>
+        </div>
+
+        <div class="sf-col">
+          <h5>Medical Practice</h5>
+          <ul>
+            <li><a href="index.html#clinicians">Our Doctors &amp; Medical Board</a></li>
+            <li><a href="index.html#treatment-options">Our Products &amp; Formulary</a></li>
+            <li><a href="index.html#the-difference">About Our Clinical Mission</a></li>
+            <li><a href="index.html#after-start">Patient Medical Intake</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sf-legal">
+        <p>Suga.Health facilitates telehealth consultations through licensed medical professionals. Prescription products require an online evaluation with a licensed healthcare provider.</p>
+        <p>For emergencies, contact local emergency services.</p>
+        <p>&copy; 2026 Suga.Health. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="consult-modal" onclick="handleBackdropClick(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Start your consultation</h3>
+        <button class="modal-close-btn" onclick="closeConsultModal()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 14px; color: #666666;">
+          Select the health category you would like to consult with our medical clinicians about:
+        </p>
+
+        <div class="consult-option-group">
+          <div class="consult-option-card selected" id="opt-weight-loss" onclick="selectConsultOption('Weight Loss')">
+            <div class="consult-option-info">
+              <h5>Weight Loss</h5>
+              <p>GLP-1 treatments, metabolic health, doctor consultations</p>
+            </div>
+            <span class="badge-pill-accent">GLP-1</span>
+          </div>
+
+          <div class="consult-option-card" id="opt-sexual-health" onclick="selectConsultOption('Sexual Health')">
+            <div class="consult-option-info">
+              <h5>Sexual Health</h5>
+              <p>ED medications, discreet packaging, custom dosing</p>
+            </div>
+            <span class="badge-pill-mint">Discreet</span>
+          </div>
+
+          <div class="consult-option-card" id="opt-hair-growth" onclick="selectConsultOption('Hair Growth')">
+            <div class="consult-option-info">
+              <h5>Hair Growth</h5>
+              <p>Personalized topical sprays, finasteride, minoxidil</p>
+            </div>
+            <span class="badge-pill-lemon">Follicle Care</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="button-primary" onclick="closeConsultModal()">Cancel</button>
+        <button class="button-dark" id="btn-modal-proceed" onclick="proceedConsultation()">Continue to questionnaire</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Login Modal -->
+  <div class="login-overlay" id="login-overlay" onclick="if(event.target===this)closeLoginModal()">
+    <div class="login-card">
+      <button class="login-close" onclick="closeLoginModal()" aria-label="Close">&times;</button>
+      <img src="assets/suga_logo.webp?v=3" alt="Suga.health" class="login-logo">
+      <h2 class="login-heading">Welcome back</h2>
+
+      <form class="login-form" id="login-form" novalidate onsubmit="event.preventDefault(); otpSubmit(this)">
+        <div id="otp-step1">
+          <label class="login-label" for="otp-phone">Phone number</label>
+          <div class="login-phone-row">
+            <span class="login-country-code">+91</span>
+            <input type="tel" class="login-input" id="otp-phone" placeholder="9876543210" maxlength="10" inputmode="numeric" autocomplete="tel-national">
+          </div>
+          <p class="otp-err" id="otp-err1" hidden></p>
+          <button type="button" class="login-submit" id="otp-send" onclick="otpSend()">
+            <span>Send OTP</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+
+        <div id="otp-step2" hidden>
+          <label class="login-label" for="otp-code">Enter the 6-digit OTP</label>
+          <p class="otp-sent">Sent to <strong id="otp-sent-to"></strong> <button type="button" class="otp-link" onclick="otpChange()">Change</button></p>
+          <input type="text" class="login-input otp-code" id="otp-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="6-digit OTP">
+          <p class="otp-err" id="otp-err2" hidden></p>
+          <p class="otp-resend"><button type="button" class="otp-link" id="otp-resend" onclick="otpResend()" disabled>Resend OTP</button><span id="otp-timer"></span></p>
+          <p class="otp-demo">Demo mode: no SMS is sent. Enter any 6 digits.</p>
+          <button type="submit" class="login-submit">
+            <span>Verify &amp; sign in</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </form>
+
+      <p class="login-footer">Don't have an account? <a href="javascript:void(0)" onclick="closeLoginModal();openSignupModal()"><strong>Create your account</strong></a></p>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="login-overlay" id="signup-overlay" onclick="if(event.target===this)closeSignupModal()">
+    <div class="login-card login-card-signup">
+      <button class="login-close" onclick="closeSignupModal()" aria-label="Close">&times;</button>
+      <img src="assets/suga_logo.webp?v=3" alt="Suga.health" class="login-logo">
+      <h2 class="login-heading">Create your account</h2>
+
+      <form class="login-form" id="signup-form" onsubmit="event.preventDefault(); completeSignIn('Account created. You are signed in.', this)">
+        <label class="login-label">Name</label>
+        <input type="text" class="login-input" placeholder="Enter your full name" autocomplete="name" style="margin-bottom:18px;">
+
+        <div style="display:grid;grid-template-columns:100px 1fr;gap:12px;margin-bottom:18px;">
+          <div>
+            <label class="login-label">Age</label>
+            <input type="number" class="login-input" placeholder="18+" min="18">
+          </div>
+          <div>
+            <label class="login-label">Date of birth</label>
+            <input type="date" class="login-input">
+          </div>
+        </div>
+
+        <label class="login-label">Gender</label>
+        <select class="login-input" style="margin-bottom:18px;color:#1a1a1a;appearance:auto;">
+          <option value="" disabled selected>Select gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+          <option>Prefer not to say</option>
+        </select>
+
+        <label class="login-label">Email for notifications <span class="login-optional">(optional)</span></label>
+        <input type="email" class="login-input" placeholder="name@example.com" autocomplete="email" style="margin-bottom:18px;">
+
+        <label class="login-label">Phone number</label>
+        <div class="login-phone-row" style="margin-bottom:18px;">
+          <span class="login-country-code">+91</span>
+          <input type="tel" class="login-input" placeholder="9876543210" maxlength="10" inputmode="numeric" autocomplete="tel-national">
+        </div>
+
+        <button type="button" class="login-otp-btn" onclick="showToast('OTP sent to your phone!')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          <span>Click for OTP verification</span>
+        </button>
+
+        <button type="submit" class="login-submit" style="margin-top:14px;">
+          <span>Create Account</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+
+      <p class="login-footer">Already have an account? <a href="javascript:void(0)" onclick="closeSignupModal();openLoginModal()"><strong>Sign in</strong></a></p>
+    </div>
+  </div>
+
+  <script>
+    function openLoginModal(){ document.getElementById('login-overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeLoginModal(){ document.getElementById('login-overlay').classList.remove('open'); document.body.style.overflow=''; }
+    function togglePw(){ var p=document.getElementById('login-pw'); p.type = p.type==='password'?'text':'password'; }
+    function openSignupModal(){ document.getElementById('signup-overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeSignupModal(){ document.getElementById('signup-overlay').classList.remove('open'); document.body.style.overflow=''; }
+  </script>
+
+  <script src="app.js?v=27"></script>
+  <script>
+    // Weight loss page: hovering (or focusing / tapping) a card moves the highlight to it
+    (function () {
+      function group(containerId, itemSel) {
+        var box = document.getElementById(containerId);
+        if (!box) return;
+        var items = Array.prototype.slice.call(box.querySelectorAll(itemSel));
+        function activate(el) { items.forEach(function (i) { i.classList.toggle('is-active', i === el); }); }
+        items.forEach(function (el) {
+          el.addEventListener('mouseenter', function () { activate(el); });
+          el.addEventListener('focus', function () { activate(el); });
+          el.addEventListener('click', function () { activate(el); });
+        });
+      }
+      group('hgMechanisms', '.hg-mech');
+      group('hgForms', '.hg-form');
+      group('hgCompare', '.hg-panel');
+    })();
+  </script>
+  <script src="idle.js?v=1"></script>
+</body>
+</html>

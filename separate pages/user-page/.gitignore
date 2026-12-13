@@ -1,0 +1,9 @@
+# local tooling and deploy settings
+.vercel/
+.claude/
+# internal files that should not be public
+SKILLvisual.md
+docs/
+exports/
+*.zip
+node_modules/
